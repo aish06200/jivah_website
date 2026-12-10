@@ -6,12 +6,10 @@
  *    0ms   accordion row clicked — plus → minus
  *   40ms   answer opens, height 0 → auto
  *
- * 4500ms   photo carousel: current fade 1 → 0, next 0 → 1 (700ms)
- *    0ms   dot clicked — fade to that photo
  * ───────────────────────────────────────────────────────── */
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { withBase } from "@/lib/base";
 
@@ -19,14 +17,10 @@ const PANEL = {
   spring: { type: "spring" as const, stiffness: 380, damping: 36 },
 };
 
-const CAROUSEL = {
-  hold: 4500,     // ms each photo stays
-  fade: 0.7,      // seconds to crossfade
-};
-
-const J_MASK = "/images/figma/why-jivah-j-mask.png";
-/** Figma Union node 103:17 — 558 × 691 */
-const J_MASK_ASPECT = 558 / 691;
+/** Vector mask (7 Dec): the old PNG had hard 1-bit edges that looked jagged when scaled. */
+const J_MASK = "/images/figma/why-jivah-j-mask.svg";
+/** Brand twin-bar mark — same proportions as the mask (1536 × 1992). */
+const J_MASK_ASPECT = 1536 / 1992;
 
 const maskStyle = {
   WebkitMaskImage: `url(${withBase(J_MASK)})`,
@@ -41,23 +35,39 @@ const maskStyle = {
   maskMode: "alpha",
 } as const;
 
-const SLIDES = [
-  {
-    src: "/images/why-jivah-courtyard.jpg",
-    alt: "Families and elders in a Jivah neighbourhood courtyard",
-    objectPosition: "object-[28%_center]",
-  },
-  {
-    src: "/images/why-jivah-family.jpg",
-    alt: "A grandfather laughing with two grandchildren at home",
-    objectPosition: "object-center",
-  },
-  {
-    src: "/images/why-jivah-street.jpg",
-    alt: "Families walking a mixed-use street with groceries and a pharmacy downstairs",
-    objectPosition: "object-center",
-  },
+/** J photo grid (8 Dec: user - "inside the logo J, make it like a grid with the pictures peeping through"; a faces version
+ *  was tried and undone). Five photos laid on the J's two bars with thin white gutters. */
+/** Mask 0 0 1536 1992: right bar x 917-1524 (59.7%-100%), left bar x 0-618 (0-40.2%) from y 738 (37%). */
+const TILES = [
+  { left: "59.7%", top: "0%", width: "40.3%", height: "33.6%" },
+  { left: "59.7%", top: "34.4%", width: "40.3%", height: "32.4%" },
+  { left: "59.7%", top: "67.6%", width: "40.3%", height: "32.4%" },
+  { left: "0%", top: "36%", width: "40.2%", height: "30.8%" },
+  { left: "0%", top: "67.6%", width: "40.2%", height: "32.4%" },
 ] as const;
+
+/** Shuffle (9 Dec: user - "can this be on a shuffle too"): one tile at a time quietly crossfades to a photo not on screen.
+ *  Opacity only - no zoom or movement (the earlier swap with a push-in was rejected). */
+const SHUFFLE = {
+  every: 3200, // ms between swaps
+  fade: 1.4, // s crossfade
+};
+
+const PHOTOS = [
+  { src: "/images/why-jivah-family.jpg", alt: "A grandfather laughing with two grandchildren at home" },
+  { src: "/images/projects/manor-garden/cycling.jpg", alt: "Children cycling with their grandmother at Manor Garden" },
+  { src: "/images/projects/downtown-enclave/lamps.jpg", alt: "A family lighting diyas together" },
+  { src: "/images/why-jivah-courtyard.jpg", alt: "Families and elders in a Jivah courtyard" },
+  { src: "/images/projects/downtown-enclave/lawn-life.jpg", alt: "Neighbours making badi together on the lawn" },
+  { src: "/images/projects/eco-ganga/river-view.jpg", alt: "A quiet room opening onto the river at Eco Ganga" },
+  { src: "/images/why-jivah-street.jpg", alt: "Families on a street with shops downstairs" },
+  { src: "/images/projects/the-signature/roof-lawn.jpg", alt: "An evening on the roof lawn at The Signature" },
+  { src: "/images/projects/manor-garden/life-play.jpg", alt: "The children's play garden at Manor Garden" },
+  { src: "/images/projects/eco-ganga/life-evening.jpg", alt: "Eco Ganga lit up in the evening" },
+] as const;
+
+/** Tiles in the order they change - scattered, so it never reads as a top-to-bottom sweep. */
+const SWAP_ORDER = [2, 3, 0, 4, 1] as const;
 
 const POINTS = [
   {
@@ -78,12 +88,6 @@ const POINTS = [
     body: "Buildings do not create community on their own. But thoughtful common areas, open spaces and active environments can make it easier for people to meet, interact and feel part of a place.",
     icon: PeopleIcon,
   },
-  {
-    id: "future",
-    title: "Built for what comes next",
-    body: "Families grow. Businesses evolve. Neighbourhoods change. We plan spaces to remain useful and relevant through the years—not only impressive at launch.",
-    icon: FutureIcon,
-  },
 ] as const;
 
 export function WhyJivahSection() {
@@ -100,11 +104,11 @@ export function WhyJivahSection() {
           </p>
           <h2 className="section-heading mt-4 text-ink">
             <Link href="/why-jivah" className="transition-opacity hover:opacity-50">
-              Better living begins with better decisions
+              Better living where you belong
             </Link>
           </h2>
           <p className="mt-6 text-[18px] leading-[26px] text-muted md:text-[19px] md:leading-[28px]">
-            Better living, closer to home is not one project format or a fixed list of amenities. It shapes
+            Better living where you belong is not one project format or a fixed list of amenities. It shapes
             how we choose locations, plan spaces and consider the people and neighbourhoods around them.
           </p>
 
@@ -150,9 +154,6 @@ export function WhyJivahSection() {
           })}
           </div>
 
-          <p className="mt-10 text-[17px] font-medium leading-[26px] text-ink md:text-[18px] md:leading-[28px]">
-            This is what better living, closer to home means to us.
-          </p>
         </div>
       </div>
     </section>
@@ -160,57 +161,52 @@ export function WhyJivahSection() {
 }
 
 function WhyPhotoCarousel() {
-  const [index, setIndex] = useState(0);
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState<number[]>(() => TILES.map((_, t) => t)); // photo index per tile
+  const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % SLIDES.length);
-    }, CAROUSEL.hold);
-    return () => window.clearInterval(id);
-  }, [paused, index]);
+    if (paused || reduce) return;
+    const id = window.setTimeout(() => {
+      setShown((cur) => {
+        const tile = SWAP_ORDER[step % SWAP_ORDER.length];
+        const inUse = new Set(cur);
+        let pick = (Math.max(...cur) + 1) % PHOTOS.length;
+        while (inUse.has(pick)) pick = (pick + 1) % PHOTOS.length;
+        return cur.map((v, i) => (i === tile ? pick : v));
+      });
+      setStep((n) => n + 1);
+    }, SHUFFLE.every);
+    return () => window.clearTimeout(id);
+  }, [paused, reduce, step]);
 
   return (
-    <div className="relative mx-auto w-full sm:max-w-[320px] md:max-w-[400px] lg:ml-12 lg:mr-auto lg:max-w-[min(100%,558px)] xl:ml-16">
+    <div className="relative mx-auto w-full sm:max-w-[260px] md:max-w-[320px] lg:ml-12 lg:mr-auto lg:max-w-[min(100%,440px)] xl:ml-16">
       <figure
         className="relative w-full drop-shadow-[0_24px_60px_rgba(18,22,29,0.1)]"
         style={{ aspectRatio: J_MASK_ASPECT }}
-        aria-roledescription="carousel"
-        aria-label="Life in a Jivah neighbourhood"
+        aria-label="Life in Jivah neighbourhoods"
         onPointerEnter={() => setPaused(true)}
         onPointerLeave={() => setPaused(false)}
       >
-        <div className="absolute -inset-px bg-forest-muted" style={maskStyle} aria-hidden />
-
         <div className="absolute inset-0" style={maskStyle}>
-          {SLIDES.map((slide, i) => (
-            <motion.img
-              key={slide.src}
-              src={withBase(slide.src)}
-              alt={i === index ? slide.alt : ""}
-              initial={{ opacity: i === 0 ? 1 : 0 }}
-              animate={{ opacity: i === index ? 1 : 0 }}
-              transition={{ duration: CAROUSEL.fade, ease: [0.22, 1, 0.36, 1] }}
-              className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition}`}
-            />
-          ))}
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-[10%] bottom-[4.5%] z-[2] flex justify-center gap-2 pb-1 pt-4">
-          {SLIDES.map((slide, i) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`Show photo ${i + 1} of ${SLIDES.length}`}
-              aria-current={i === index ? true : undefined}
-              className={`pointer-events-auto h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                i === index ? "w-7 bg-white" : "w-1.5 bg-white/55 hover:bg-white/80"
-              }`}
-              onClick={() => setIndex(i)}
-            />
+          {TILES.map((tile, t) => (
+            <div key={t} className="absolute overflow-hidden bg-forest-muted" style={tile}>
+              {PHOTOS.map((photo, p) => (
+                <motion.img
+                  key={photo.src}
+                  src={withBase(photo.src)}
+                  alt={shown[t] === p ? photo.alt : ""}
+                  aria-hidden={shown[t] !== p}
+                  initial={false}
+                  animate={{ opacity: shown[t] === p ? 1 : 0 }}
+                  transition={{ duration: SHUFFLE.fade, ease: "easeInOut" }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                />
+              ))}
+            </div>
           ))}
         </div>
       </figure>
@@ -230,14 +226,6 @@ function PlaceIcon() {
   return (
     <svg className="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-    </svg>
-  );
-}
-
-function FutureIcon() {
-  return (
-    <svg className="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7 1.93 0 3.68.79 4.95 2.05L19 4.05A9.011 9.011 0 0 0 13 3Zm-2 14a9 9 0 0 0 9-9h3l-3.89-3.89-.07-.14L15 12h3c0 3.87-3.13 7-7 7a8.96 8.96 0 0 1-4.95-1.95L5 19.95A9.011 9.011 0 0 0 11 17Z" />
     </svg>
   );
 }

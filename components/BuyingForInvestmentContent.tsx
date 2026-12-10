@@ -2,9 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import { IconFeatureSection, type IconFeatureItem } from "@/components/IconFeatureSection";
-import { StoryPlayBadge } from "@/components/StoryPlayBadge";
 import { withBase } from "@/lib/base";
-import { projects, stories } from "@/lib/data";
+import { projects } from "@/lib/data";
 import type { Project, ProjectStatus } from "@/lib/types";
 
 const statusStyles: Record<ProjectStatus, { label: string; className: string }> = {
@@ -285,7 +284,7 @@ function MobileCompareCard({ project }: { project: Project }) {
       <Link href={`/projects/${project.slug}/`} className="group block">
         <div className="relative aspect-[16/10] overflow-hidden bg-paper">
           <img
-            src={withBase(project.image)}
+            src={withBase(project.cardImage ?? project.image)}
             alt={project.name}
             className={`absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03] ${project.imageClass ?? ""}`}
           />
@@ -335,7 +334,7 @@ function InvestmentOpportunitiesSection() {
             <SectionKicker icon="/images/figma/about/section-icon.svg" centered>
               Compare projects
             </SectionKicker>
-            <h2 className="section-heading md:text-[clamp(2rem,4vw,3.25rem)] md:leading-[1.2] md:tracking-[-0.06em] text-ink">
+            <h2 className="section-heading text-ink">
               Which Jivah project fits your investment plan?
             </h2>
             <p className="max-w-[632px] text-[18px] leading-[1.4] tracking-[-0.01em] text-ink/50">
@@ -368,7 +367,7 @@ function InvestmentOpportunitiesSection() {
                       <Link href={`/projects/${project.slug}/`} className="group block text-center">
                         <div className="relative mx-auto aspect-[16/10] max-w-[300px] overflow-hidden rounded-2xl bg-paper">
                           <img
-                            src={withBase(project.image)}
+                            src={withBase(project.cardImage ?? project.image)}
                             alt={project.name}
                             className={`absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03] ${project.imageClass ?? ""}`}
                           />
@@ -447,52 +446,6 @@ function InvestmentOpportunitiesSection() {
   );
 }
 
-function InvestorProofSection() {
-  const story = stories.find((item) => item.slug === "sneha-patil-nagpur");
-  if (!story) return null;
-
-  return (
-    <section className="bg-paper py-20 md:py-28 lg:py-[112px]">
-      <div className="site-pad">
-        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <Link
-            href={`/stories/${story.slug}/`}
-            className="group relative aspect-[4/3] overflow-hidden rounded-[20px] bg-white shadow-[0_4px_5px_rgba(0,0,0,0.07)] lg:aspect-auto lg:min-h-[420px]"
-          >
-            <Image
-              src={withBase(story.image)}
-              alt={story.person}
-              fill
-              className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-            {story.video ? <StoryPlayBadge /> : null}
-          </Link>
-
-          <div className="max-w-xl">
-            <SectionKicker icon="/images/figma/about/blog-icon.svg">Investor story</SectionKicker>
-            <h2 className="section-heading mt-3 md:text-[clamp(1.75rem,3vw,2.5rem)] md:leading-[1.15] md:tracking-[-0.03em] text-ink">
-              {story.title}
-            </h2>
-            <p className="mt-5 text-[20px] leading-[1.5] text-ink/80">&ldquo;{story.excerpt}&rdquo;</p>
-            <p className="mt-4 text-[16px] leading-[1.6] text-muted">{story.body[0]}</p>
-            <p className="mt-6 text-[15px] font-medium text-ink">
-              {story.person}
-              <span className="font-normal text-muted"> · {story.category}</span>
-            </p>
-            <Link
-              href={`/stories/${story.slug}/`}
-              className="btn-pill btn-forest mt-8 inline-flex px-8 py-[17px] text-[16px]"
-            >
-              Read the full story
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function InvestmentReasonsSection() {
   const items: IconFeatureItem[] = investmentReasons.map((reason) => ({
     title: reason.title,
@@ -517,7 +470,7 @@ function InvestmentClosingSection() {
     <section className="bg-forest-muted py-16 text-white md:py-20">
       <div className="site-pad">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-6 text-center md:gap-8">
-          <h2 className="section-heading max-w-[640px] md:text-[clamp(1.75rem,3vw,2.75rem)] md:leading-[1.15] md:tracking-[-0.03em]">
+          <h2 className="section-heading max-w-[640px]">
             Ready to shortlist a project?
           </h2>
           <p className="max-w-[560px] text-[17px] leading-[1.55] text-white/80">
@@ -586,7 +539,7 @@ export function BuyingForInvestmentContent() {
         <div className="site-pad relative z-10 flex min-h-[calc(100dvh-61px)] flex-col items-center justify-center py-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:min-h-[calc(100svh-69px)] md:justify-start md:py-0 md:pb-24 md:pt-[24vh]">
           <div className="flex w-full max-w-[640px] flex-col items-center gap-6 text-center md:gap-10">
             <div className="flex flex-col gap-3 md:gap-4">
-              <h1 className="text-[28px] font-medium leading-[1.12] tracking-[-0.04em] text-white/95 md:text-[clamp(2.25rem,5vw,4rem)] md:leading-[1.05]">
+              <h1 className="page-title text-white/95 md:leading-[1.05]">
                 Invest where real life is growing
               </h1>
               <p className="text-[16px] leading-[24px] text-white md:text-[18px] md:leading-[26px]">
@@ -627,7 +580,6 @@ export function BuyingForInvestmentContent() {
 
       <InvestmentClosingSection />
 
-      <InvestorProofSection />
 
       <InvestmentReasonsSection />
     </div>

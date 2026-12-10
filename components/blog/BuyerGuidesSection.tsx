@@ -74,7 +74,7 @@ export function BuyerGuidesSection({ posts }: { posts: BuyerGuidePost[] }) {
   return (
     <section>
       <div className="mb-8 flex items-center justify-between gap-4 md:mb-10">
-        <h2 className="text-[22px] font-medium tracking-[-0.02em] text-ink md:text-[24px]">
+        <h2 className="section-heading text-ink">
           Buyer guides
         </h2>
         {showNav ? (
@@ -111,7 +111,7 @@ export function BuyerGuidesSection({ posts }: { posts: BuyerGuidePost[] }) {
             </div>
             <div className="flex flex-1 flex-col px-2 pb-3 pt-5">
               <CategoryPill label={item.tag} />
-              <h3 className="mt-4 text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink md:text-[20px]">
+              <h3 className="card-heading mt-4 text-ink">
                 {item.title}
               </h3>
               <p className="mt-3 line-clamp-3 flex-1 text-[14px] leading-relaxed text-muted">

@@ -108,7 +108,7 @@ export function ProjectFeaturedSection({ project, featured }: Props) {
             </div>
 
             <div className="space-y-3">
-              <h2 className="section-heading tracking-[-0.04em] text-ink md:tracking-[-0.06em] lg:leading-[1.2] lg:text-[52px]">
+              <h2 className="section-heading text-ink">
                 {headline}
               </h2>
               {intro ? (
@@ -156,7 +156,7 @@ export function ProjectFeaturedSection({ project, featured }: Props) {
                 <div className="absolute inset-x-4 bottom-0 z-10 translate-y-1/2 sm:inset-x-6 md:inset-x-10 lg:inset-x-12">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
                     <div className="min-w-0 w-full max-w-2xl rounded-[16px] bg-white p-5 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-6">
-                      <h3 className="text-[26px] font-medium leading-[1.3] tracking-[-0.01em] text-ink md:text-[32px] lg:text-[36px]">
+                      <h3 className="card-heading text-[24px] leading-[1.2] text-ink md:text-[28px] lg:text-[32px]">
                         {activeHighlight.title}
                       </h3>
                       <p className="mt-3 text-[15px] leading-[1.65] text-muted md:text-[16px] lg:text-[17px]">

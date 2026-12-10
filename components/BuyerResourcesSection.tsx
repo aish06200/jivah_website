@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { StoriesCarousel } from "@/components/StoriesCarousel";
 import { stories } from "@/lib/data";
 
@@ -8,6 +7,14 @@ const HOME_STORY_IMAGES = [
   "/images/figma/story-3.png",
 ];
 
+/** Portraits (9 Dec): gouache, photo, 3D-animated and fine line-art sets were all turned down; the user chose "notion style" ->
+ *  bold black-and-white Notion-like avatars of the same people (ai_opts/stories_anim/notion_*). */
+const HOME_STORY_PORTRAITS = [
+  "/images/stories/portrait-couple.jpg",
+  "/images/stories/portrait-man.jpg",
+  "/images/stories/portrait-woman.jpg",
+];
+
 export function BuyerResourcesSection() {
   const journal = stories.slice(0, 3).map((story, i) => ({
     slug: story.slug,
@@ -15,6 +22,7 @@ export function BuyerResourcesSection() {
     excerpt: story.excerpt,
     category: story.category,
     image: HOME_STORY_IMAGES[i] ?? story.image,
+    portrait: HOME_STORY_PORTRAITS[i],
   }));
 
   return (
@@ -29,23 +37,6 @@ export function BuyerResourcesSection() {
 
       <StoriesCarousel stories={journal} />
 
-      <div className="site-pad mt-12 md:mt-14">
-        <Link
-          href="/stories/"
-          className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest transition-opacity hover:opacity-80"
-        >
-          View all stories
-          <svg className="size-4" viewBox="0 0 16 16" fill="none" aria-hidden>
-            <path
-              d="M6 3l5 5-5 5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
-      </div>
     </section>
   );
 }

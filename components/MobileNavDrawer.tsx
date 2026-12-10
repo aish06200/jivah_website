@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { statusLinks } from "@/components/ProjectsMegaMenu";
+import { ProjectTag, projectSubline, signatureHomes, statusLinks } from "@/components/ProjectsMegaMenu";
 import { moreLinks, primaryLinks } from "@/components/ResourcesMegaMenu";
-import { offices, projects } from "@/lib/data";
+import { offices } from "@/lib/data";
 
 const LINKS = {
   stagger: 0.045,
@@ -56,11 +56,13 @@ function MobileSubLink({
   href,
   label,
   description,
+  tag,
   onClose,
 }: {
   href: string;
   label: string;
   description?: string;
+  tag?: React.ReactNode;
   onClose: () => void;
 }) {
   return (
@@ -69,7 +71,10 @@ function MobileSubLink({
       onClick={onClose}
       className="block py-1.5 transition-opacity hover:opacity-60"
     >
-      <span className="block text-[16px] font-medium leading-snug text-ink">{label}</span>
+      <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span className="text-[16px] font-medium leading-snug text-ink">{label}</span>
+        {tag}
+      </span>
       {description ? (
         <span className="mt-0.5 block text-[13px] leading-snug text-muted">{description}</span>
       ) : null}
@@ -203,12 +208,13 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
             <div>
               <MobileSubLabel>Signature Homes</MobileSubLabel>
               <ul className="mt-2 space-y-1">
-                {projects.slice(0, 4).map((project) => (
+                {signatureHomes.map((project) => (
                   <li key={project.slug}>
                     <MobileSubLink
                       href={`/projects/${project.slug}/`}
                       label={project.name}
-                      description={project.location}
+                      description={projectSubline(project)}
+                      tag={<ProjectTag slug={project.slug} />}
                       onClose={onClose}
                     />
                   </li>

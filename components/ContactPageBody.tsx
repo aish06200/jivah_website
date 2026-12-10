@@ -140,7 +140,7 @@ export function ContactPageBody({ initial = "home-buyer" }: { initial?: ContactD
 
         {/* Mobile + tablet: accordion with form inside each card */}
         <div className="mt-8 md:mt-10">
-          <h3 className="section-heading text-ink">Send message</h3>
+          <h3 className="section-heading text-ink lg:text-[34px]">Send message</h3>
 
           <ul className="mt-6 flex flex-col gap-3 md:gap-4">
             {contactDesks.map((item) => {
@@ -216,7 +216,7 @@ export function ContactPageBody({ initial = "home-buyer" }: { initial?: ContactD
         </div>
 
         <div>
-          <h3 className="section-heading text-ink">Send message</h3>
+          <h3 className="section-heading text-ink lg:text-[34px]">Send message</h3>
 
           <div className="mt-6 md:mt-8">
             {desk ? (

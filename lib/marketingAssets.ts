@@ -4,10 +4,10 @@ import type { BrandAsset } from "@/lib/brandAssets";
 export const marketingAssets: BrandAsset[] = [
   {
     title: "Homepage hero",
-    description: "“Better Homes. Familiar Roots.” background",
-    path: "/images/hero.png",
-    filename: "jivah-homepage-hero.png",
-    type: "PNG",
+    description: "“Better living where you belong.” background",
+    path: "/images/hero.jpg",
+    filename: "jivah-homepage-hero.jpg",
+    type: "JPG",
   },
   {
     title: "Active project — Jivah Ganges",
@@ -17,8 +17,8 @@ export const marketingAssets: BrandAsset[] = [
     type: "PNG",
   },
   {
-    title: "Active project — Jivah Gardens",
-    description: "Homepage active projects card (Nagpur)",
+    title: "Active project — Manor Garden",
+    description: "Homepage active projects card (Dankuni)",
     path: "/images/figma/project-2.jpg",
     filename: "jivah-active-project-gardens.png",
     type: "PNG",

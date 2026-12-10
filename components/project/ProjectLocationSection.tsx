@@ -92,7 +92,7 @@ export function ProjectLocationSection({ project }: Props) {
             <h2 className="section-heading mt-4 text-ink">
               {headline}
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.65] text-muted md:text-[16px]">
+            <p className="body-lede mt-4 w-full max-w-none text-[17px] leading-[1.65] text-muted md:text-[18px] lg:max-w-md">
               {description}
             </p>
 

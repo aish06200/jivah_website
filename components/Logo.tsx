@@ -12,16 +12,16 @@ export function Logo({
     return (
       <Link
         href="/"
-        className="inline-block w-fit leading-none no-underline notranslate"
+        className="relative block h-10 w-[126px] shrink-0 leading-none no-underline notranslate md:h-12 md:w-[151px]"
         aria-label="Jivah Realty home"
       >
-        <span className="block h-10 w-[112px] overflow-hidden md:h-12 md:w-[134px]">
-          <img
-            src={withBase("/images/figma/logo-hero.png")}
-            alt=""
-            className="block h-10 w-auto max-w-none origin-top-left scale-[1.34] object-left md:h-12 md:scale-[1.34]"
-          />
-        </span>
+        <img
+          src={withBase("/images/figma/logo-nav-lockup.png")}
+          alt=""
+          width={585}
+          height={186}
+          className="absolute inset-0 h-full w-full object-contain object-left brightness-0 invert"
+        />
       </Link>
     );
   }

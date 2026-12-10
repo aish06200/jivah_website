@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Jivah Instagram work (reels, exports, scripts), kept out of the website repo
+/jivah:instagram/

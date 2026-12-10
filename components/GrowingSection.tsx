@@ -118,7 +118,7 @@ function sampleSvgPath(d: string, count: number): { x: number; y: number }[] {
 }
 
 export function GrowingSection() {
-  const [activeId, setActiveId] = useState<StateId | null>(null);
+  const [activeId, setActiveId] = useState<StateId>("kolkata");
   const sectionRef = useRef<HTMLElement>(null);
   const explorePausedRef = useRef(false);
   const inSection = useInView(sectionRef, { once: true, margin: "-12% 0px" });
@@ -140,7 +140,7 @@ export function GrowingSection() {
       setTimeout(() => setActiveId("kolkata"), ms(TIMING.journeyStart)),
       setTimeout(() => setActiveId("odisha"), ms(TIMING.journeyStart + TIMING.journeyDuration * 0.4)),
       setTimeout(() => setActiveId("andhra"), ms(TIMING.journeyStart + TIMING.journeyDuration * 0.76)),
-      setTimeout(() => setActiveId(null), ms(journeyEnd + 0.25)),
+      setTimeout(() => setActiveId("kolkata"), ms(journeyEnd + 0.25)),
     ];
 
     return () => {
@@ -148,18 +148,18 @@ export function GrowingSection() {
     };
   }, [motionOn]);
 
-  const setHighlight = (id: StateId | null) => {
+  const setHighlight = (id: StateId) => {
     explorePausedRef.current = true;
     setActiveId(id);
   };
 
   const toggleHighlight = (id: StateId) => {
     explorePausedRef.current = true;
-    setActiveId((current) => (current === id ? null : id));
+    setActiveId((current) => (current === id ? "kolkata" : id));
   };
 
   const handleLeave = () => {
-    if (!explorePausedRef.current) setActiveId(null);
+    if (!explorePausedRef.current) setActiveId("kolkata");
   };
 
   return (
@@ -177,7 +177,7 @@ export function GrowingSection() {
                 <p className="text-[13px] font-medium tracking-[0.12em] text-muted uppercase">
                   Where we build
                 </p>
-                <h2 className="section-heading mt-2 text-ink md:text-[40px] md:leading-[1.1] md:whitespace-nowrap">
+                <h2 className="section-heading mt-2 text-ink">
                   Growing along the east coast
                 </h2>
               </div>
@@ -185,16 +185,14 @@ export function GrowingSection() {
               <div className="relative min-h-[3.1em] max-w-[36ch]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.p
-                    key={activeId ?? "default"}
+                    key={activeId}
                     className="text-[16px] leading-[1.55] text-muted md:text-[17px]"
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.32, ease: EASE }}
                   >
-                    {activeId
-                      ? STATE_BLURBS[activeId]
-                      : "Mixed-use neighbourhoods in West Bengal, Odisha and Andhra Pradesh."}
+                    {STATE_BLURBS[activeId]}
                   </motion.p>
                 </AnimatePresence>
               </div>
@@ -284,7 +282,7 @@ function EastCoastMark({
   onToggle,
   onLeave,
 }: {
-  activeId: StateId | null;
+  activeId: StateId;
   motionOn: boolean;
   inView: boolean;
   reduceMotion: boolean;
@@ -422,7 +420,7 @@ function EastCoastMark({
             const linked = STATE_TO_PLACE[state.name];
             const on = linked === activeId;
             const fill = on ? STATE_FILL_ACTIVE : (STATE_FILL[state.name] ?? "url(#locations-fill)");
-            const dimmed = activeId !== null && !on;
+            const dimmed = !on;
             const idx = stateIndex(linked);
             const revealDelay = TIMING.stateBase + idx * TIMING.stateStagger;
 
@@ -560,7 +558,7 @@ function EastCoastMark({
                   const label = MAP_LABEL_CENTER[id];
                   const w = MAP_LABEL_WIDTH[id];
                   const h = 26;
-                  const dimmed = activeId !== null && !on;
+                  const dimmed = !on;
                   return (
                     <motion.g
                       initial={reduceMotion ? false : { opacity: 0, y: 6 }}

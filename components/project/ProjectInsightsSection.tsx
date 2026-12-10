@@ -34,7 +34,7 @@ export function ProjectInsightsSection({ articles }: Props) {
               </span>
               <p className="text-[16px] font-semibold tracking-[-0.01em] text-forest">Blog</p>
             </div>
-            <h2 className="section-heading mt-3 text-ink lg:text-[52px]">
+            <h2 className="section-heading mt-3 text-ink">
               Real estate insights
             </h2>
             <p className="mt-2 text-[17px] leading-[1.55] text-muted md:text-[18px]">
@@ -43,7 +43,7 @@ export function ProjectInsightsSection({ articles }: Props) {
           </div>
 
           <Link
-            href="/stories/"
+            href="/blog/"
             className="btn-pill btn-forest shrink-0 self-start px-8 py-4 text-[16px] font-semibold lg:self-auto"
           >
             Read all articles

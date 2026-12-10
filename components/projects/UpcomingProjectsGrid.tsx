@@ -58,7 +58,7 @@ function FeaturedUpcomingCard({ project }: { project: HomeProjectCard }) {
         <LaunchBadge year={project.launchYear} />
         <div className="flex flex-col gap-2">
           <p className="text-[14px] font-medium text-muted md:text-[15px]">{project.city}</p>
-          <h2 className="title-ui text-[28px] text-ink md:text-[36px] lg:text-[40px]">
+          <h2 className="section-heading text-ink">
             {project.name}
           </h2>
         </div>
@@ -107,7 +107,7 @@ function UpcomingTileCard({ project, index }: { project: HomeProjectCard; index:
         <LaunchBadge year={project.launchYear} />
         <div className="flex flex-col gap-1">
           <p className="text-[13px] font-medium text-muted md:text-[14px]">{project.city}</p>
-          <h3 className="title-ui text-[20px] text-ink md:text-[22px]">{project.name}</h3>
+          <h3 className="card-heading text-ink">{project.name}</h3>
         </div>
         <p className="line-clamp-3 flex-1 text-[15px] leading-[1.5] text-muted md:text-[16px]">{project.excerpt}</p>
         <p className="text-[13px] font-medium text-ink/55 md:text-[14px]">{project.typology}</p>

@@ -40,7 +40,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: {
-    default: "Jivah Realty — Better Homes. Familiar Roots.",
+    default: "Jivah Realty — Better living where you belong.",
     template: "%s · Jivah Realty",
   },
   description:

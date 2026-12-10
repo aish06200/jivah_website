@@ -2,11 +2,8 @@ import type { ProjectStatus } from "./types";
 
 export type ProjectsCatalogVariant = "active" | "delivered" | "upcoming";
 
-/** Same pair as homepage `#projects` — two large active-style cards. */
-export const ACTIVE_FEATURED_SLUGS = [
-  "jivah-greens-nashik",
-  "jivah-gardens-nagpur",
-] as const;
+/** Active (under construction) projects shown on the homepage `#projects` and /projects/active/. Everything else is Delivered. */
+export const ACTIVE_FEATURED_SLUGS = ["jivah-gardens-nagpur"] as const;
 
 type CatalogPageConfig = {
   variant: ProjectsCatalogVariant;
@@ -27,8 +24,8 @@ export const projectsCatalogPages: Record<ProjectsCatalogVariant, CatalogPageCon
     title: "Active projects",
     description:
       "Neighbourhoods under construction today — mixed-use homes where groceries, gardens and family life share the same address.",
-    heroImage: "/images/figma/project-detail/hero.png",
-    heroImageAlt: "Jivah Ganges, Konnagar",
+    heroImage: "/images/projects/manor-garden/hero.jpg",
+    heroImageAlt: "Manor Garden, Dankuni",
     cta: { href: "/projects/delivered/", label: "View delivered projects" },
     secondaryCta: { href: "/projects/upcoming/", label: "See what’s next" },
     emptyMessage: "No active projects at the moment. Check back soon or speak with our team.",

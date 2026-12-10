@@ -37,7 +37,7 @@ export function ProcessSection() {
     <section id="process" className="bg-paper py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-6 text-center">
         <p className="font-serif text-[17px] italic text-ink">Scroll Down For</p>
-        <h2 className="section-heading mt-4 leading-[1.05] text-ink md:text-[3.5rem] lg:text-6xl">
+        <h2 className="section-heading mt-4 text-ink">
           A Curated Portfolio
           <br />
           of Homes
@@ -50,7 +50,7 @@ export function ProcessSection() {
           return (
             <article key={step.title} className="bg-accent px-8 py-10 text-on-accent md:px-9 md:py-12">
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-[13px] font-semibold tracking-[0.12em] uppercase">
+                <h3 className="eyebrow">
                   {step.title}
                 </h3>
                 <span className="shrink-0 text-on-accent">

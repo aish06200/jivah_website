@@ -61,6 +61,10 @@ export type ProjectCatalogCategory = "Residential" | "Mixed-use" | "Plotted";
 export type Project = {
   slug: string;
   name: string;
+  /** Optional partnership line, e.g. "Co-developed by Jivah". */
+  credit?: string;
+  /** Small note under the lifestyle grid, e.g. when its pictures are renders. */
+  lifestyleNote?: string;
   location: string;
   city: string;
   status: ProjectStatus;
@@ -75,6 +79,8 @@ export type Project = {
   overview: string;
   image: string;
   imageClass?: string;
+  /** Optional crop for project cards (listings) when the hero is too wide to crop well. */
+  cardImage?: string;
   gallery: string[];
   residences: { type: string; size: string; note: string }[];
   amenities: { group: string; items: string[] }[];

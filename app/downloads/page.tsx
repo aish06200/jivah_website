@@ -37,21 +37,23 @@ export default function DownloadsPage() {
             Brochures and compliance files for each neighbourhood.
           </p>
           <div className="mt-10 space-y-10">
-            {projects.map((p) => (
-              <section key={p.slug}>
-                <h3 className="text-[18px] font-medium leading-7 text-ink md:text-[20px]">
-                  {p.name} · {p.city}
-                </h3>
-                <ul className="mt-4 divide-y divide-line border-y border-line">
-                  {p.downloads.map((d) => (
-                    <li key={d.title} className="flex justify-between py-4 text-sm">
-                      <span>{d.title}</span>
-                      <span className="text-muted">{d.type}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {projects
+              .filter((p) => p.downloads.length > 0)
+              .map((p) => (
+                <section key={p.slug}>
+                  <h3 className="item-heading text-ink">
+                    {p.name} · {p.city}
+                  </h3>
+                  <ul className="mt-4 divide-y divide-line border-y border-line">
+                    {p.downloads.map((d) => (
+                      <li key={d.title} className="flex justify-between py-4 text-sm">
+                        <span>{d.title}</span>
+                        <span className="text-muted">{d.type}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
           </div>
         </section>
       </div>

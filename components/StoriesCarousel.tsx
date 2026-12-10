@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { withBase } from "@/lib/base";
 
@@ -12,6 +11,8 @@ type StoryItem = {
   excerpt: string;
   image: string;
   category?: string;
+  /** Head-and-shoulders photo portrait shown beside the name. */
+  portrait?: string;
 };
 
 const HOLD = 6000;
@@ -59,16 +60,17 @@ function StoryQuoteCard({
   story: StoryItem;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <Link
-      href={`/stories/${story.slug}`}
-      className={`group flex min-h-[320px] flex-col overflow-hidden rounded-[12px] bg-paper ring-1 ring-ink/8 transition-shadow duration-300 hover:shadow-[0_20px_48px_-28px_rgba(18,22,29,0.18)] md:min-h-[360px] md:rounded-[16px] ${className}`}
+    <article
+      className={`flex min-h-[320px] flex-col overflow-hidden rounded-[12px] bg-paper ring-1 ring-ink/8 md:min-h-[360px] md:rounded-[16px] ${className}`}
     >
       <div className="relative h-[120px] shrink-0 overflow-hidden bg-paper sm:h-[132px]">
         <img
           src={withBase(story.image)}
           alt=""
-          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-md saturate-[0.9] transition duration-700 group-hover:scale-[1.15] group-hover:opacity-80"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-md saturate-[0.9]"
           aria-hidden
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-paper/75 to-paper" aria-hidden />
@@ -79,14 +81,36 @@ function StoryQuoteCard({
         <p className="body-lede mt-5 flex-1 text-[17px] leading-[1.58] text-ink md:text-[18px] md:leading-[1.62]">
           {story.excerpt}
         </p>
-        <div className="mt-7 border-t border-line/70 pt-5">
-          <p className="title-ui text-[17px] text-ink md:text-[18px]">{story.person}</p>
-          {story.category ? (
-            <p className="mt-1.5 text-[13px] font-medium text-muted md:text-[14px]">{story.category}</p>
+        <div className="mt-7 flex items-center gap-4 border-t border-line/70 pt-5">
+          {story.portrait ? (
+            <motion.span
+              className="relative size-14 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-ink/10 md:size-16"
+              initial={reduceMotion ? false : "hidden"}
+              whileInView="shown"
+              viewport={{ once: true, amount: 0.5 }}
+            >
+              {/* avatar settles in softly the first time the card is seen */}
+              <motion.img
+                src={withBase(story.portrait)}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+                variants={{
+                  hidden: { opacity: 0, scale: 0.86, y: 6 },
+                  shown: { opacity: 1, scale: 1, y: 0 },
+                }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </motion.span>
           ) : null}
+          <div className="min-w-0">
+            <p className="title-ui text-[17px] text-ink md:text-[18px]">{story.person}</p>
+            {story.category ? (
+              <p className="mt-1.5 text-[13px] font-medium text-muted md:text-[14px]">{story.category}</p>
+            ) : null}
+          </div>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }
 

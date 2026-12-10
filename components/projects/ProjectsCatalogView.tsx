@@ -15,34 +15,9 @@ import {
 import type { Project } from "@/lib/types";
 
 const CARD_IMAGES: Record<string, Pick<HomeProjectCard, "image">> = {
-  "jivah-greens-nashik": {
-    image: "/images/figma/project-1.jpg",
-  },
   "jivah-gardens-nagpur": {
-    image: "/images/figma/project-2.jpg",
+    image: "/images/projects/manor-garden/hero.jpg",
   },
-};
-
-/** Client renders — used only on `/projects/delivered/`. */
-const DELIVERED_CARD_IMAGES: Record<string, string> = {
-  "jivah-gardens-nagpur": "/images/projects/the-meadows-siliguri.jpg",
-  "jivah-courtyard-pune": "/images/projects/manor-gardens-rajarhat.jpg",
-  "jivah-grove-nashik": "/images/projects/riverdale-newtown-kolkata.jpg",
-  "jivah-terrace-solapur": "/images/projects/oceanview-residences-visakhapatnam.jpg",
-  "jivah-haven-kolhapur": "/images/projects/the-meadows-siliguri.jpg",
-  "jivah-shade-nagpur": "/images/projects/manor-gardens-rajarhat.jpg",
-  "jivah-lattice-aurangabad": "/images/projects/the-meadows-siliguri.jpg",
-  "jivah-breeze-goa": "/images/projects/manor-gardens-rajarhat.jpg",
-  "jivah-orchard-jalgaon": "/images/projects/the-meadows-siliguri.jpg",
-};
-
-/** Delivered catalog labels (e.g. active slug still used as Jivah Gardens on `/projects/active/`). */
-const DELIVERED_CARD_NAMES: Record<string, string> = {
-  "jivah-gardens-nagpur": "Tamluk Downtown Enclave",
-};
-
-const DELIVERED_CARD_CITIES: Record<string, string> = {
-  "jivah-gardens-nagpur": "Tamluk",
 };
 
 function cardPrice(project: Project): string {
@@ -54,22 +29,15 @@ function cardPrice(project: Project): string {
 
 function toHomeProjectCard(project: Project, variant: ProjectsCatalogVariant): HomeProjectCard {
   const activeOverride = variant === "active" ? CARD_IMAGES[project.slug] : undefined;
-  const deliveredImage =
-    variant === "delivered" ? DELIVERED_CARD_IMAGES[project.slug] : undefined;
-
-  const deliveredName =
-    variant === "delivered" ? DELIVERED_CARD_NAMES[project.slug] : undefined;
-  const deliveredCity =
-    variant === "delivered" ? DELIVERED_CARD_CITIES[project.slug] : undefined;
 
   return {
     slug: project.slug,
-    name: deliveredName ?? project.name,
-    city: deliveredCity ?? project.city,
+    name: project.name,
+    city: project.city,
     typology: project.typology,
     startingPrice: cardPrice(project),
     excerpt: project.excerpt,
-    image: deliveredImage ?? activeOverride?.image ?? project.image,
+    image: activeOverride?.image ?? project.cardImage ?? project.image,
     imageClass: project.imageClass,
     linked: true,
     launchYear: projectListingYear(project),
@@ -113,7 +81,7 @@ export function ProjectsCatalogView({ variant, allProjects }: Props) {
 
       <section className="bg-white py-16 md:py-[120px]">
         <div className="site-pad flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="section-heading text-ink">{config.title}</h1>
+          <h1 className="page-title text-ink">{config.title}</h1>
           <Link
             href={config.cta.href}
             className="shrink-0 self-start rounded-full bg-forest px-6 py-2.5 text-[16px] font-semibold leading-none text-white transition-opacity hover:opacity-80 sm:self-auto md:px-7 md:py-3 md:text-[17px]"

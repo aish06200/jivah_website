@@ -173,7 +173,7 @@ export function AboutStoryCarousel() {
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
                   <div className="w-full max-w-[720px] rounded-[20px] border border-line/40 bg-white p-6 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-8">
                     <SectionKicker>{slide.kicker}</SectionKicker>
-                    <h2 className="section-heading mt-3 text-[#172023] md:text-[36px]">
+                    <h2 className="section-heading mt-3 text-[#172023]">
                       {slide.title}
                     </h2>
                     {slide.paragraphs.map((paragraph) => (

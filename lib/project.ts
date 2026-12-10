@@ -4,6 +4,11 @@ export function uniqueImages(project: Project): string[] {
   return Array.from(new Set([project.image, ...project.gallery]));
 }
 
+/** True when the project carries a W.B. RERA / HIRA registration number. */
+export function isReraRegistered(project: Project): boolean {
+  return /^(HIRA|WBRERA)\//.test(project.rera);
+}
+
 export function homesCount(units: string): number | null {
   const n = parseInt(units.replace(/[^\d]/g, ""), 10);
   return Number.isFinite(n) ? n : null;

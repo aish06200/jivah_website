@@ -58,7 +58,7 @@ function InlineFeatureCard({
           <Icon />
         </FeatureIconBadge>
         <div className="min-w-0 flex-1 pt-0.5">
-          <h3 className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-[#172023]">
+          <h3 className="item-heading text-[#172023]">
             {title}
           </h3>
           <p className="mt-1 text-[16px] leading-[1.4] tracking-[-0.01em] text-[#172023]/50">
@@ -101,7 +101,7 @@ function StackedFeatureCard({
           </span>
         ) : null}
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 md:flex-initial">
-          <h3 className="text-[18px] font-medium leading-[1.4] tracking-[-0.01em] text-[#172023]">
+          <h3 className="item-heading text-[#172023]">
             {title}
           </h3>
           <p className="hidden text-[16px] leading-[1.4] tracking-[-0.01em] text-[#172023]/50 md:block">
@@ -169,7 +169,7 @@ export function IconFeatureSection({
                 className={
                   titleClassName ??
                   (cardLayout === "stacked"
-                    ? "section-heading text-[#172023] md:text-[52px] md:tracking-[-1.04px]"
+                    ? "section-heading text-[#172023]"
                     : "section-heading text-[#172023]")
                 }
               >

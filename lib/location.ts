@@ -1,4 +1,5 @@
 const CITY_COORDINATES: Record<string, [number, number]> = {
+  Tamluk: [87.91494, 22.29446],
   Nashik: [73.7898, 20.0089],
   Nagpur: [79.0882, 21.1458],
   Kolhapur: [74.2433, 16.705],

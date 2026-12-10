@@ -10,44 +10,16 @@ import { projects } from "@/lib/data";
 import { uniqueImages } from "@/lib/project";
 import type { Project } from "@/lib/types";
 
-const FIGMA_HERO = "/images/figma/project-detail/hero.png";
 const FIGMA_SITE_PLAN = "/images/figma/project-detail/site-plan.jpg";
-const FIGMA_LIFESTYLE_EXTERIOR = "/images/figma/project-detail/lifestyle-exterior.png";
-const FIGMA_LIFESTYLE_POOL = "/images/figma/project-detail/lifestyle-pool.png";
-const FIGMA_LIFESTYLE_COMMUNITY = "/images/figma/project-detail/lifestyle-community.png";
-const FIGMA_LIFESTYLE_WALKWAY = "/images/figma/project-detail/lifestyle-walkway.png";
-
-const GARDENS_DETAIL_HERO = "/images/jivah-gardens-detail-hero.jpg";
-
-function projectHeroImage(slug: string, fallback: string): string {
-  if (slug === "jivah-greens-nashik") return FIGMA_HERO;
-  if (slug === "jivah-gardens-nagpur") return GARDENS_DETAIL_HERO;
-  return fallback;
-}
 
 function projectSitePlanImage(slug: string, fallback: string): string {
   return slug === "jivah-greens-nashik" ? FIGMA_SITE_PLAN : fallback;
 }
 
-function projectLifestyleImages(slug: string, project: Project): string[] {
-  const base = uniqueImages(project);
-  if (slug === "jivah-greens-nashik") {
-    return [
-      FIGMA_LIFESTYLE_EXTERIOR,
-      FIGMA_LIFESTYLE_COMMUNITY,
-      FIGMA_LIFESTYLE_POOL,
-      FIGMA_LIFESTYLE_WALKWAY,
-    ];
-  }
-  if (slug === "jivah-gardens-nagpur") {
-    return [
-      "/images/jivah-gardens-lifestyle-exterior.jpg",
-      "/images/jivah-gardens-lifestyle-yoga.jpg",
-      "/images/jivah-gardens-lifestyle-courtyard.jpg",
-      "/images/jivah-gardens-lifestyle-amenities.jpg",
-    ];
-  }
-  return base.slice(0, 4);
+/** Lifestyle grid: the project's own gallery (hero excluded), else whatever images it has. */
+function projectLifestyleImages(project: Project): string[] {
+  const gallery = project.gallery.filter((src) => src !== project.image);
+  return gallery.length >= 4 ? gallery.slice(0, 6) : uniqueImages(project).slice(0, 4);
 }
 
 export function generateStaticParams() {
@@ -65,9 +37,9 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const heroImage = projectHeroImage(project.slug, project.image);
+  const heroImage = project.image;
   const sitePlanImage = projectSitePlanImage(project.slug, project.image);
-  const lifestyleImages = projectLifestyleImages(project.slug, project);
+  const lifestyleImages = projectLifestyleImages(project);
   return (
     <article className="overflow-x-clip bg-white">
       <ProjectDetailHero
@@ -88,7 +60,9 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
       <ProjectLocationSection project={project} />
 
-      <ProjectSitePlanSection project={project} sitePlanImage={sitePlanImage} />
+      {project.downloads.length > 0 ? (
+        <ProjectSitePlanSection project={project} sitePlanImage={sitePlanImage} />
+      ) : null}
 
       <ProjectConstructionProgressSection project={project} />
 

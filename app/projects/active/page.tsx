@@ -4,7 +4,7 @@ import { projects } from "@/lib/data";
 export const metadata = {
   title: "Active projects",
   description:
-    "Ongoing Jivah neighbourhoods — mixed-use homes under construction across Maharashtra and beyond.",
+    "Manor Garden, Dankuni — 2 & 3 BHK homes under construction off the Durgapur Expressway, co-developed by Jivah.",
 };
 
 export default function ActiveProjectsPage() {

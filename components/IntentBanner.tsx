@@ -36,7 +36,7 @@ export function IntentBanner() {
             </p>
             <h2
               id="intent-heading"
-              className="section-heading mt-3 max-w-2xl tracking-[-0.035em] text-ink md:tracking-[-0.045em]"
+              className="section-heading mt-3 max-w-2xl text-ink"
             >
               Looking to buy a home,
               <br />
@@ -72,7 +72,7 @@ export function IntentBanner() {
                     <p className="text-[11px] font-semibold tracking-[0.12em] text-[#f5d4bc] uppercase">
                       {path.eyebrow}
                     </p>
-                    <h3 className="card-title mt-2 text-[22px] leading-[1.12] text-white md:text-[42px] md:leading-[1.08] lg:text-[46px]">
+                    <h3 className="card-title mt-2 text-[24px] leading-[1.12] text-white md:text-[32px] lg:text-[36px]">
                       {path.title}
                     </h3>
                     <p className="body-lede mt-2 text-[17px] text-white/80 md:mt-2.5 md:text-[19px]">

@@ -81,7 +81,7 @@ function ProjectCardBody({
         className={`relative overflow-hidden rounded-[8px] bg-paper ${
           compact
             ? "h-[280px] sm:h-[300px] md:h-[340px] lg:h-[380px]"
-            : "h-[360px] w-full md:h-[538px]"
+            : "aspect-square w-full sm:aspect-[5/4] lg:aspect-[4/3]"
         }`}
       >
         <img
@@ -99,7 +99,7 @@ function ProjectCardBody({
           <div className={`flex min-w-0 flex-col gap-4 ${compact ? "" : "flex-1"}`}>
             <p
               className={`font-semibold leading-none tracking-[-0.03em] ${
-                compact ? "text-[20px] md:text-[24px]" : "text-[24px] md:text-[40px]"
+                compact ? "text-[20px] md:text-[24px]" : "text-[20px] md:text-[28px]"
               } ${
                 project.startingPrice === "Sold out" || project.startingPrice === "Coming soon"
                   ? "text-white/80"
@@ -132,9 +132,7 @@ function ProjectCardBody({
       </div>
       <div className="flex flex-col gap-2">
         <h2
-          className={`title-ui text-ink ${
-            compact ? "text-[18px] md:text-[20px]" : "text-[22px] md:text-[28px]"
-          }`}
+          className="card-heading text-ink"
         >
           {project.name}
         </h2>

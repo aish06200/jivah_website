@@ -16,7 +16,7 @@ const HOLD = 5500;
 
 function InsightCard({ article, className = "" }: { article: InsightArticle; className?: string }) {
   return (
-    <Link href={`/stories/${article.slug}/`} className={`group block ${className}`}>
+    <Link href="/blog/" className={`group block ${className}`}>
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-paper sm:max-w-[340px] sm:mx-auto lg:max-w-none lg:mx-0 lg:aspect-[440/287]">
         <Image
           src={withBase(article.displayImage)}
@@ -29,7 +29,7 @@ function InsightCard({ article, className = "" }: { article: InsightArticle; cla
 
       <div className="mt-6 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink transition group-hover:text-forest lg:text-[20px]">
+          <h3 className="item-heading text-ink transition group-hover:text-forest">
             {article.title}
           </h3>
           <p className="mt-1 text-[15px] text-muted lg:text-[16px]">{article.date}</p>

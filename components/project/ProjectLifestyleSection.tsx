@@ -77,7 +77,8 @@ function LifestyleImage({
 }
 
 export function ProjectLifestyleSection({ project, images }: Props) {
-  const [topRight, featured, portraitLeft, portraitRight] = images;
+  const [topRight, featured, portraitLeft, portraitRight, ...extra] = images;
+  const extraRow = extra.slice(0, 2);
 
   return (
     <section id="lifestyle" className="relative scroll-mt-24 overflow-hidden bg-white py-14 md:py-20 lg:py-24">
@@ -94,8 +95,12 @@ export function ProjectLifestyleSection({ project, images }: Props) {
             <h2 className="section-heading mt-4 w-full max-w-none lg:max-w-md">
               A place you can call home
             </h2>
-            <p className="mt-5 w-full max-w-none text-[15px] leading-[1.7] text-muted lg:max-w-md">{project.excerpt}</p>
-            <p className="mt-4 w-full max-w-none text-[15px] leading-[1.7] text-muted lg:max-w-md">{project.overview}</p>
+            <p className="body-lede mt-5 w-full max-w-none text-[17px] leading-[1.65] text-muted md:text-[18px] lg:max-w-md">
+              {project.excerpt}
+            </p>
+            <p className="body-lede mt-4 w-full max-w-none text-[17px] leading-[1.65] text-muted md:text-[18px] lg:max-w-md">
+              {project.overview}
+            </p>
           </div>
 
           {/* Top-right landscape */}
@@ -103,7 +108,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
             <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-paper lg:col-span-7 lg:row-start-1 lg:aspect-[16/11]">
               <LifestyleImage
                 src={topRight}
-                alt={`${project.name} exterior`}
+                alt={`Life at ${project.name}`}
                 className="object-bottom"
                 sizes="(min-width: 1024px) 58vw, 100vw"
               />
@@ -127,7 +132,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
               <div className="relative min-h-[220px] overflow-hidden rounded-[20px] bg-paper sm:min-h-[280px] lg:min-h-0 lg:h-full">
                 <LifestyleImage
                   src={portraitLeft}
-                  alt={`${project.name} neighbourhood`}
+                  alt={`${project.name} everyday moments`}
                   sizes="(min-width: 1024px) 20vw, 45vw"
                 />
               </div>
@@ -142,6 +147,24 @@ export function ProjectLifestyleSection({ project, images }: Props) {
               </div>
             ) : null}
           </div>
+
+          {/* Optional third row: two wide amenity tiles */}
+          {extraRow.length ? (
+            <div className="grid grid-cols-2 gap-4 lg:col-span-12 lg:row-start-3 lg:gap-5">
+              {extraRow.map((src) => (
+                <div
+                  key={src}
+                  className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-paper sm:aspect-[16/9] lg:aspect-auto lg:h-[340px]"
+                >
+                  <LifestyleImage src={src} alt={`${project.name} amenities`} sizes="(min-width: 1024px) 45vw, 50vw" />
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {project.lifestyleNote ? (
+            <p className="text-[13px] text-muted lg:col-span-12 lg:text-right">{project.lifestyleNote}</p>
+          ) : null}
         </div>
       </div>
     </section>

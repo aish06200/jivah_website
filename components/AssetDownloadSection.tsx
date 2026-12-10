@@ -30,7 +30,7 @@ export function AssetDownloadSection({
 }) {
   return (
     <section id={id} className="scroll-mt-28">
-      <h2 className="text-[22px] font-medium leading-8 text-ink md:text-[24px]">{title}</h2>
+      <h2 className="card-heading text-ink">{title}</h2>
       <p className="mt-2 max-w-xl text-sm text-muted">{description}</p>
 
       {zip ? (

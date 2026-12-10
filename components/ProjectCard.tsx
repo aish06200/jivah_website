@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project; index?: number }) {
     >
       {/* Native img: next/image fill + lazy-load often fails to paint on iOS. */}
       <img
-        src={withBase(project.image)}
+        src={withBase(project.cardImage ?? project.image)}
         alt={project.name}
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${project.imageClass ?? ""}`}
       />
@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: Project; index?: number }) {
         <p className="text-[10px] tracking-[0.16em] uppercase text-on-accent/80">
           {statusLabel[project.status]} · {project.city}
         </p>
-        <h3 className="title-ui mt-1 text-2xl text-on-accent md:text-2xl">{project.name}</h3>
+        <h3 className="card-heading mt-1 text-on-accent">{project.name}</h3>
       </div>
     </Link>
   );

@@ -18,7 +18,7 @@ export function EnquireForm({
     return (
       <div className="border border-forest/20 bg-paper/50 px-8 py-12">
         <p className="text-[11px] tracking-[0.22em] uppercase text-forest">Received</p>
-        <h3 className="mt-4 font-serif text-4xl italic text-ink">We’ll call you shortly.</h3>
+        <h3 className="section-heading mt-4 text-ink">We’ll call you shortly.</h3>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
           A Jivah advisor will reach out within one working day — no urgency scripts, just a time to visit if you’d like one.
         </p>

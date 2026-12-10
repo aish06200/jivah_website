@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { withBase } from "@/lib/base";
+import { isReraRegistered } from "@/lib/project";
 import type { Project } from "@/lib/types";
 
 function DownloadIcon() {
@@ -38,12 +39,12 @@ export function ProjectSitePlanSection({ project, sitePlanImage }: Props) {
           <p className="text-[13px] font-medium tracking-[0.08em] uppercase text-white/70">
             Masterplan
           </p>
-          <h2 className="section-heading mt-3 md:leading-[44px] md:text-[40px]">
+          <h2 className="section-heading mt-3">
             Site plan &amp; downloads
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-[1.65] text-white/80">
-            Floor plans, brochures and compliance documents for {project.name}. MahaRERA{" "}
-            {project.rera}.
+            Floor plans, brochures and compliance documents for {project.name}.
+            {isReraRegistered(project) ? ` W.B. RERA ${project.rera}.` : null}
           </p>
 
           <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">

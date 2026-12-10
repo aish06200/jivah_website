@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogArticles } from "@/lib/blog";
-import { projects, stories } from "@/lib/data";
+import { projects } from "@/lib/data";
 
 /** Production origin — override with SITE_URL or NEXT_PUBLIC_SITE_URL at build time. */
 export function getSiteOrigin(): string {
@@ -37,7 +37,6 @@ const STATIC_PATHS = [
   "/rera/",
   "/resources/",
   "/services/",
-  "/stories/",
   "/terms/",
   "/why-jivah/",
   "/projects/active/",
@@ -70,19 +69,11 @@ export function getSitemapEntries(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const storyEntries: MetadataRoute.Sitemap = stories.map((story) => ({
-    url: absoluteUrl(`/stories/${story.slug}/`),
-    lastModified: now,
-    changeFrequency: "yearly",
-    priority: 0.4,
-  }));
-
   const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const entry of [
     ...staticEntries,
     ...projectEntries,
     ...blogEntries,
-    ...storyEntries,
   ]) {
     byUrl.set(entry.url, entry);
   }

@@ -71,7 +71,7 @@ export function AboutPageContent() {
         columns={3}
         cardLayout="stacked"
         contentClassName="pb-10 md:px-10"
-        titleClassName="page-title text-[#172023]"
+        titleClassName="section-heading text-[#172023]"
       />
 
       <section className="bg-[#f7f3ec] py-20 text-ink md:py-28 lg:py-[112px]">
@@ -80,7 +80,7 @@ export function AboutPageContent() {
             <SectionKicker icon="/images/figma/about/section-icon.svg">
               Meet our Team
             </SectionKicker>
-            <h2 className="section-heading mt-3 text-ink md:text-[clamp(2rem,4vw,3.25rem)] md:leading-[1.2] md:tracking-[-0.06em]">
+            <h2 className="section-heading mt-3 text-ink">
               Leadership
             </h2>
             <p className="mt-2 max-w-xl text-[18px] leading-[1.4] tracking-[-0.01em] text-muted">
@@ -99,7 +99,7 @@ export function AboutPageContent() {
                       sizes="(min-width: 768px) 33vw, 100vw"
                     />
                   </div>
-                  <h3 className="mt-8 text-[20px] font-medium leading-[1.2] tracking-[-0.02em]">
+                  <h3 className="card-heading mt-8">
                     {person.name}
                   </h3>
                   <p className="mt-1 text-[16px] leading-[1.4] tracking-[-0.01em] text-muted">
