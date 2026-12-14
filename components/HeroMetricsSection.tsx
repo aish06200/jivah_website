@@ -46,7 +46,7 @@ export function HeroMetricsSection() {
       </div>
 
       <div className="site-pad hidden py-5 md:block md:py-6">
-        <dl className="grid grid-cols-3 gap-x-0 gap-y-0">
+        <dl className="grid grid-cols-4 gap-x-0 gap-y-0">
           {heroMetrics.map((stat, index) => (
             <div
               key={stat.label}

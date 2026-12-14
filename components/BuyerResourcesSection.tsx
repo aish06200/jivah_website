@@ -7,14 +7,7 @@ const HOME_STORY_IMAGES = [
   "/images/figma/story-3.png",
 ];
 
-/** Portraits (9 Dec): gouache, photo, 3D-animated and fine line-art sets were all turned down; the user chose "notion style" ->
- *  bold black-and-white Notion-like avatars of the same people (ai_opts/stories_anim/notion_*). */
-const HOME_STORY_PORTRAITS = [
-  "/images/stories/portrait-couple.jpg",
-  "/images/stories/portrait-man.jpg",
-  "/images/stories/portrait-woman.jpg",
-];
-
+// 11 Dec: user - "remove icons/propfile images" - story cards no longer show portraits.
 export function BuyerResourcesSection() {
   const journal = stories.slice(0, 3).map((story, i) => ({
     slug: story.slug,
@@ -22,7 +15,6 @@ export function BuyerResourcesSection() {
     excerpt: story.excerpt,
     category: story.category,
     image: HOME_STORY_IMAGES[i] ?? story.image,
-    portrait: HOME_STORY_PORTRAITS[i],
   }));
 
   return (

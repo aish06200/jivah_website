@@ -1,17 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BookVisitButton } from "@/components/BookVisitDialog";
 import { projects } from "@/lib/data";
 import type { ProjectStatus } from "@/lib/types";
 
-const statusLinks: { href: string; label: string; status: ProjectStatus }[] = [
-  { href: "/projects/active/", label: "Active", status: "ongoing" },
-  { href: "/projects/delivered/", label: "Delivered", status: "completed" },
-  { href: "/projects/upcoming/", label: "Upcoming", status: "upcoming" },
+const statusLinks: { href: string; label: string; status: ProjectStatus; note: string }[] = [
+  { href: "/projects/active/", label: "Active", status: "ongoing", note: "Now selling" },
+  { href: "/projects/delivered/", label: "Delivered", status: "completed", note: "Homes people live in" },
+  { href: "/projects/upcoming/", label: "Upcoming", status: "upcoming", note: "Launching soon" },
 ];
 
-/** Order of projects under "Signature Homes" in the desktop and mobile menus. */
+/** Projects listed in the desktop and mobile menus (11 Dec: user - "remove downtown enclave and the signature keep only
+ *  active projects and add more details about the project"). */
 const SIGNATURE_HOME_SLUGS = [
-  "jivah-greens-nashik", // Downtown Enclave
-  "jivah-courtyard-pune", // The Signature
   "jivah-gardens-nagpur", // Manor Garden
   "jivah-grove-nashik", // Eco Ganga
 ];
@@ -39,65 +40,130 @@ function ProjectTag({ slug }: { slug: string }) {
   );
 }
 
+/** Key facts shown under each project in the menus. */
+function projectHomes(project: (typeof projects)[number]) {
+  return project.units && project.units !== "—" ? `${project.typology} · ${project.units}` : project.typology;
+}
+
+function projectFacts(project: (typeof projects)[number]) {
+  const price = project.startingPrice.replace(/\s*onwards$/i, "");
+  const done = project.status === "completed";
+  return [
+    { label: "Starting at", value: price },
+    { label: done ? "Status" : "Possession", value: done ? "Ready now" : project.possession },
+  ];
+}
+
+/** One-line summary of the facts, for the phone menu. */
+function projectFactsLine(project: (typeof projects)[number]) {
+  return [{ label: "Homes", value: projectHomes(project) }, ...projectFacts(project)]
+    .map((f) => (f.label === "Starting at" ? `from ${f.value}` : f.label === "Possession" ? `possession ${f.value}` : f.value))
+    .join(" · ");
+}
+
 /** Secondary line under a project name: partnership credit (if any) and address. */
 function projectSubline(project: (typeof projects)[number]) {
   return project.credit ? `${project.credit} · ${project.location}` : project.location;
 }
 
-export { signatureHomes, statusLinks, projectSubline, ProjectTag };
+export { signatureHomes, statusLinks, projectSubline, projectFactsLine, ProjectTag };
 
 type Props = {
   onNavigate?: () => void;
 };
 
+/** 14 Dec: user - "design this better". Photo cards for the two active projects, a compact fact strip, and a quieter
+ *  "browse all" column with a Book a visit button. */
 export function ProjectsMegaMenu({ onNavigate }: Props) {
   return (
-    <div className="px-[clamp(1.5rem,5.5vw,5rem)] py-10 md:py-12">
-      <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.7fr)] md:gap-16 lg:gap-20">
+    <div className="px-8 py-8 lg:px-10">
+      <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-[minmax(0,1fr)_250px] lg:gap-12">
         <div>
-          <p className="border-b border-ink/15 pb-3 text-[11px] font-medium tracking-[0.16em] text-ink/55 uppercase">
-            Signature Homes
-          </p>
-          <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-            {signatureHomes.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/projects/${project.slug}/`}
-                  onClick={onNavigate}
-                  className="group block transition-opacity hover:opacity-60"
-                >
-                  <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                    <span className="text-[18px] font-medium leading-[1.25] tracking-[-0.02em] text-ink md:text-[20px]">
-                      {project.name}
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-ink/45 uppercase">Active projects</p>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+            {signatureHomes.map((project) => {
+              const facts = [{ label: "Homes", value: project.typology }, ...projectFacts(project)];
+              return (
+                <li key={project.slug}>
+                  <Link
+                    href={`/projects/${project.slug}/`}
+                    onClick={onNavigate}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(18,22,29,0.28)]"
+                  >
+                    <span className="relative block aspect-[16/8] overflow-hidden bg-ink/5">
+                      <Image
+                        src={project.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 768px) 420px, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-forest uppercase shadow-sm">
+                        <span className="size-1.5 rounded-full bg-forest" />
+                        Active
+                      </span>
+                      <span className="absolute inset-x-4 bottom-3 block">
+                        <span className="block text-[21px] font-medium leading-tight tracking-[-0.02em] text-white">
+                          {project.name}
+                        </span>
+                        <span className="mt-0.5 block truncate text-[13px] text-white/80">{project.location}</span>
+                      </span>
                     </span>
-                    <ProjectTag slug={project.slug} />
-                  </span>
-                  <span className="mt-2 block max-w-[34ch] text-[14px] leading-[1.5] text-ink/60">
-                    {projectSubline(project)}
-                  </span>
-                </Link>
-              </li>
-            ))}
+
+                    <dl className="grid grid-cols-3 divide-x divide-ink/[0.08] px-1 py-4">
+                      {facts.map((fact) => (
+                        <div key={fact.label} className="min-w-0 px-3">
+                          <dt className="text-[10px] font-semibold leading-none tracking-[0.12em] text-ink/45 uppercase">
+                            {fact.label === "Starting at" ? "From" : fact.label}
+                          </dt>
+                          <dd className="mt-2 truncate text-[14px] font-medium leading-snug text-ink">{fact.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <span className="mt-auto flex items-center justify-between border-t border-ink/[0.08] px-4 py-3 text-[14px] font-semibold text-forest">
+                      View project
+                      <span className="grid size-7 place-items-center rounded-full bg-forest/10 transition-colors group-hover:bg-forest group-hover:text-white">
+                        <svg className="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden>
+                          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
-        <div>
-          <p className="border-b border-ink/15 pb-3 text-[11px] font-medium tracking-[0.16em] text-ink/55 uppercase">
-            All Projects
-          </p>
-          <ul className="mt-8 space-y-5">
+        <div className="flex flex-col">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-ink/45 uppercase">All projects</p>
+          <ul className="mt-5 divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
             {statusLinks.map((item) => (
               <li key={item.status}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  className="text-[18px] font-medium leading-[1.25] tracking-[-0.02em] text-ink transition-opacity hover:opacity-60 md:text-[20px]"
-                >
-                  {item.label}
+                <Link href={item.href} onClick={onNavigate} className="group flex items-center justify-between gap-4 py-4">
+                  <span>
+                    <span className="block text-[18px] font-medium leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-forest">
+                      {item.label}
+                    </span>
+                    <span className="mt-1 block text-[13px] text-ink/50">{item.note}</span>
+                  </span>
+                  <svg className="size-4 shrink-0 text-ink/35 transition-all group-hover:translate-x-0.5 group-hover:text-forest" viewBox="0 0 16 16" fill="none" aria-hidden>
+                    <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </Link>
               </li>
             ))}
           </ul>
+
+          <div className="mt-6 rounded-2xl bg-[#f7f3ec] p-5">
+            <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] text-ink">See a home in person</p>
+            <p className="mt-1 text-[13px] leading-[1.45] text-ink/55">Pick a project and a time that suits you.</p>
+            <BookVisitButton onClick={onNavigate} className="btn-pill btn-forest mt-4 w-full justify-center">
+              Book a visit
+            </BookVisitButton>
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { BookVisitProvider } from "@/components/BookVisitDialog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -63,10 +64,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-white font-sans text-ink">
         <LanguageProvider>
-          <Preloader />
-          <Header />
-          <Main>{children}</Main>
-          <Footer />
+          <BookVisitProvider>
+            <Preloader />
+            <Header />
+            <Main>{children}</Main>
+            <Footer />
+          </BookVisitProvider>
         </LanguageProvider>
       </body>
     </html>

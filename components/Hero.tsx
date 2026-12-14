@@ -18,27 +18,30 @@ const TIMING = {
   settle: [0.16, 1, 0.3, 1] as const, // caption ease
 };
 
+/** 11 Dec: user - "i like the current hero compositions just use open router to make the renders real life images and not
+ *  fake ones". Same framing as before, re-shot as real photographs via OpenRouter (Gemini 3 Pro Image); sources and passes in
+ *  jivah:instagram/work/ai_opts/hero_real/. */
 const SLIDES = [
   {
-    src: "/images/hero.jpg",
+    src: "/images/hero/lawn.jpg",
     alt: "A grandmother walking with her grandsons on their bikes across the lawn at Manor Garden",
     caption: "Manor Garden · Dankuni",
     position: "object-[74%_50%] md:object-[50%_78%]",
   },
   {
-    src: "/images/projects/manor-garden/life-jog.jpg",
+    src: "/images/hero/path.jpg",
     alt: "Neighbours walking and cycling along the tree-lined path at Manor Garden",
     caption: "Manor Garden · Dankuni",
     position: "object-[30%_50%] md:object-center",
   },
   {
-    src: "/images/projects/eco-ganga/hero.jpg",
+    src: "/images/hero/river.jpg",
     alt: "Eco Ganga at dawn, by the Hooghly in Konnagar",
     caption: "Eco Ganga · Konnagar",
     position: "object-[55%_50%] md:object-center",
   },
   {
-    src: "/images/projects/manor-garden/street-dusk.jpg",
+    src: "/images/hero/dusk.jpg",
     alt: "Manor Garden's towers lit at dusk off the Durgapur Expressway",
     caption: "Manor Garden · Dankuni",
     position: "object-[40%_50%] md:object-center",

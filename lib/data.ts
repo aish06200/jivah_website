@@ -604,22 +604,16 @@ export const values = [
 
 export const leaders = [
   {
-    name: "Meera Kulkarni",
-    role: "Founder & Managing Director",
-    bio: "A developer’s daughter who left the metro model behind — Meera started Jivah to prove that emerging cities deserve finished neighbourhoods, not leftover planning.",
-    image: pexels("1181690"),
-  },
-  {
     name: "Arjun Deshpande",
     role: "Head of Design",
     bio: "Architect. Obsessed with kitchens, shade and the width of a corridor. Holds the line between what looks good in a render and what works in April heat.",
-    image: pexels("2182970"),
-  },
-  {
-    name: "Sana Qureshi",
-    role: "Head of Customer Experience",
-    bio: "The person who reads every site-visit note. Builds the homebuyer path so first-time buyers are never the last to understand the paperwork.",
-    image: pexels("3777943"),
+    // 14 Dec: user chose the studio headshot (made from their photos; office version in /images/leadership/leader-office.jpg).
+    // Name and role are still the old placeholders until the user gives his real name and title.
+    image: "/images/leadership/leader-studio.jpg",
+    // 14 Dec: user removed the other two placeholder leaders and asked for a single profile with a quote. Quote drafted from the
+    // site's own lines ("built for the Tuesday, not the brochure") - replace with his own words when available.
+    quote:
+      "We don’t build for the brochure. We build for the Tuesday — the school run, the grocer downstairs, the walk after dinner. If a family can live better without leaving the town they love, we’ve done our job.",
   },
 ];
 
@@ -768,8 +762,9 @@ const reraRegisteredProjects = projects.filter((project) =>
 ).length;
 
 export const heroMetrics = [
-  // 8 Dec: user - "make it 20 years of experience and a million square footage", third one anchors credibility
-  { label: "Years of experience", value: "20", suffix: "+" },
-  { label: "Sq ft developed", value: "1M", suffix: "+" },
-  { label: "Families already home", value: handedOverHomes.toLocaleString("en-IN"), suffix: "+" },
+  // 11 Dec: user supplied these four figures ("use these stats")
+  { label: "Years of excellence", value: "40", suffix: "+" },
+  { label: "Million sq ft delivered", value: "25", suffix: "+" },
+  { label: "Happy families", value: "10,000", suffix: "+" },
+  { label: "Joint ventures & collaborations", value: "60", suffix: "+" },
 ] as const;

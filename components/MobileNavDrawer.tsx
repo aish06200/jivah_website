@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { BookVisitButton } from "@/components/BookVisitDialog";
 import { Logo } from "@/components/Logo";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { ProjectTag, projectSubline, signatureHomes, statusLinks } from "@/components/ProjectsMegaMenu";
+import { ProjectTag, projectFactsLine, projectSubline, signatureHomes, statusLinks } from "@/components/ProjectsMegaMenu";
 import { moreLinks, primaryLinks } from "@/components/ResourcesMegaMenu";
 import { offices } from "@/lib/data";
 
@@ -56,12 +57,14 @@ function MobileSubLink({
   href,
   label,
   description,
+  meta,
   tag,
   onClose,
 }: {
   href: string;
   label: string;
   description?: string;
+  meta?: string;
   tag?: React.ReactNode;
   onClose: () => void;
 }) {
@@ -78,6 +81,7 @@ function MobileSubLink({
       {description ? (
         <span className="mt-0.5 block text-[13px] leading-snug text-muted">{description}</span>
       ) : null}
+      {meta ? <span className="mt-1 block text-[13px] font-medium leading-snug text-ink/80">{meta}</span> : null}
     </Link>
   );
 }
@@ -206,7 +210,7 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
         >
           <MobileNavDropdown label="Projects" active={projectsActive} defaultOpen={projectsActive}>
             <div>
-              <MobileSubLabel>Signature Homes</MobileSubLabel>
+              <MobileSubLabel>Active projects</MobileSubLabel>
               <ul className="mt-2 space-y-1">
                 {signatureHomes.map((project) => (
                   <li key={project.slug}>
@@ -214,6 +218,7 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
                       href={`/projects/${project.slug}/`}
                       label={project.name}
                       description={projectSubline(project)}
+                      meta={projectFactsLine(project)}
                       tag={<ProjectTag slug={project.slug} />}
                       onClose={onClose}
                     />
@@ -327,13 +332,12 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
         </div>
 
         <div className="mt-8 border-t border-line/60 pt-6">
-          <Link
-            href="/contact/?type=home-buyer"
+          <BookVisitButton
             className="btn-pill btn-forest flex min-h-[52px] w-full items-center justify-center px-8 text-[16px] font-semibold"
             onClick={onClose}
           >
             Schedule a Visit
-          </Link>
+          </BookVisitButton>
 
           <div className="mt-5">
             <DrawerBracketLabel>Language</DrawerBracketLabel>

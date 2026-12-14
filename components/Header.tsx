@@ -11,6 +11,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { BookVisitButton } from "@/components/BookVisitDialog";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { LanguageSelector } from "./LanguageSelector";
@@ -173,12 +174,7 @@ export function Header() {
 
           <div className="flex items-center justify-self-end gap-2 sm:gap-3">
             <LanguageSelector className="hidden lg:block" />
-            <Link
-              href="/contact/?type=home-buyer"
-              className="btn-pill btn-forest hidden lg:inline-flex"
-            >
-              Schedule a Visit
-            </Link>
+            <BookVisitButton className="btn-pill btn-forest hidden lg:inline-flex">Schedule a Visit</BookVisitButton>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -202,7 +198,7 @@ export function Header() {
               onMouseEnter={() => setProjectsMenuOpen(true)}
             >
               <div className="site-pad pb-4">
-                <div className="mx-auto max-w-5xl overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
+                <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
                   <ProjectsMegaMenu onNavigate={() => setProjectsMenuOpen(false)} />
                 </div>
               </div>
@@ -221,7 +217,7 @@ export function Header() {
               onMouseEnter={() => setResourcesMenuOpen(true)}
             >
               <div className="site-pad pb-4">
-                <div className="mx-auto max-w-5xl overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
+                <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
                   <ResourcesMegaMenu onNavigate={() => setResourcesMenuOpen(false)} />
                 </div>
               </div>

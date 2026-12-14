@@ -77,37 +77,36 @@ export function AboutPageContent() {
       <section className="bg-[#f7f3ec] py-20 text-ink md:py-28 lg:py-[112px]">
         <div className="site-pad">
           <div className="mx-auto max-w-[1400px]">
-            <SectionKicker icon="/images/figma/about/section-icon.svg">
-              Meet our Team
-            </SectionKicker>
-            <h2 className="section-heading mt-3 text-ink">
-              Leadership
-            </h2>
-            <p className="mt-2 max-w-xl text-[18px] leading-[1.4] tracking-[-0.01em] text-muted">
-              The people who hold the line between what looks good in a render and what works in April heat.
-            </p>
+            {leaders.slice(0, 1).map((person) => (
+              <div
+                key={person.name}
+                className="grid items-center gap-10 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-14 lg:gap-24"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-white ring-1 ring-line/60 md:max-h-[620px]">
+                  <Image
+                    src={person.image}
+                    alt={person.name}
+                    fill
+                    className="object-cover object-[58%_30%]"
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                  />
+                </div>
 
-            <div className="mt-10 grid gap-10 md:grid-cols-3 lg:gap-10">
-              {leaders.map((person) => (
-                <article key={person.name}>
-                  <div className="relative aspect-[440/287] overflow-hidden rounded-2xl bg-white ring-1 ring-line/60">
-                    <Image
-                      src={person.image}
-                      alt={person.name}
-                      fill
-                      className="object-cover object-[center_20%]"
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                    />
-                  </div>
-                  <h3 className="card-heading mt-8">
-                    {person.name}
-                  </h3>
-                  <p className="mt-1 text-[16px] leading-[1.4] tracking-[-0.01em] text-muted">
-                    {person.role}
-                  </p>
-                </article>
-              ))}
-            </div>
+                <figure>
+                  <SectionKicker icon="/images/figma/about/section-icon.svg">Leadership</SectionKicker>
+                  <svg className="mt-8 h-8 w-9 text-forest md:h-10 md:w-11" viewBox="0 0 32 28" fill="currentColor" aria-hidden>
+                    <path d="M0 14.5C0 6.5 5.8 0 14 0v6.5C9.2 6.5 6 10.2 6 14.5H14v13.5H0V14.5Zm18 0C18 6.5 23.8 0 32 0v6.5c-4.8 0-8 3.7-8 8H32v13.5H18V14.5Z" />
+                  </svg>
+                  <blockquote className="mt-6 font-display text-[26px] font-light leading-[1.28] tracking-[-0.02em] text-ink md:text-[30px] lg:text-[36px]">
+                    {person.quote}
+                  </blockquote>
+                  <figcaption className="mt-10 border-t border-ink/12 pt-6">
+                    <p className="card-heading text-ink">{person.name}</p>
+                    <p className="mt-1 text-[16px] leading-[1.4] tracking-[-0.01em] text-muted">{person.role}, Jivah Realty</p>
+                  </figcaption>
+                </figure>
+              </div>
+            ))}
           </div>
         </div>
       </section>

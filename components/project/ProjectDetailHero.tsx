@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookVisitButton } from "@/components/BookVisitDialog";
 import { withBase } from "@/lib/base";
 import type { Project, ProjectStatus } from "@/lib/types";
 
@@ -103,6 +104,11 @@ export function ProjectDetailHero({ project, heroImage, imageClass }: Props) {
               {project.name}
             </h1>
             <div className="mt-5 flex flex-wrap gap-3">
+              {project.status !== "upcoming" ? (
+                <BookVisitButton project={project.slug} className="btn-pill btn-forest">
+                  Book a visit
+                </BookVisitButton>
+              ) : null}
               <Link
                 href={`/contact/?project=${project.slug}`}
                 className="btn-pill !bg-white !text-ink hover:!opacity-90"

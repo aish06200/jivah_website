@@ -66,19 +66,36 @@ function StoryQuoteCard({
     <article
       className={`flex min-h-[320px] flex-col overflow-hidden rounded-[12px] bg-paper ring-1 ring-ink/8 md:min-h-[360px] md:rounded-[16px] ${className}`}
     >
-      <div className="relative h-[120px] shrink-0 overflow-hidden bg-paper sm:h-[132px]">
-        <img
-          src={withBase(story.image)}
-          alt=""
-          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-md saturate-[0.9]"
+      {/* 11 Dec: user - "we def need some design or element here". The blurred photo strip became a brand header: a warm
+          terracotta wash with Jivah's two-bar mark drawn large and faint off the corner, and the quote in a badge on the edge. */}
+      <div className="relative h-[112px] shrink-0 overflow-hidden bg-[linear-gradient(135deg,#F8E4D6_0%,#FBF1EA_45%,#FAFAFA_100%)] sm:h-[124px]">
+        <motion.svg
+          viewBox="0 0 48 36"
+          className="absolute -bottom-8 right-4 h-[112px] text-forest/[0.18] sm:h-[118px] md:right-6"
+          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           aria-hidden
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-paper/75 to-paper" aria-hidden />
+        >
+          <path d="M14 32V14L20 10V32H14Z" fill="currentColor" />
+          <path d="M28 32V8L34 4V32H28Z" fill="currentColor" />
+        </motion.svg>
+        <svg className="absolute inset-0 h-full w-full text-forest/[0.07]" aria-hidden>
+          <defs>
+            <pattern id="story-lines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+              <line x1="0" y1="0" x2="0" y2="14" stroke="currentColor" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="45%" height="100%" fill="url(#story-lines)" />
+        </svg>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <QuoteIcon className="size-6 text-forest md:size-7" />
-        <p className="body-lede mt-5 flex-1 text-[17px] leading-[1.58] text-ink md:text-[18px] md:leading-[1.62]">
+      <div className="relative flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
+        <span className="-mt-7 flex size-14 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-12px_rgba(18,22,29,0.25)] ring-1 ring-ink/5">
+          <QuoteIcon className="size-5 text-forest" />
+        </span>
+        <p className="body-lede mt-6 flex-1 text-[17px] leading-[1.58] text-ink md:text-[18px] md:leading-[1.62]">
           {story.excerpt}
         </p>
         <div className="mt-7 flex items-center gap-4 border-t border-line/70 pt-5">
