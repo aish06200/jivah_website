@@ -116,16 +116,16 @@ export function Hero() {
         }}
       />
 
-      {/* Mobile: the headline sits mid-frame (clear of the people at the foot) - a soft band keeps it legible */}
+      {/* Mobile: the headline sits low-left above the caption, on a soft shade that rises from the foot of the photo */}
       <div
         className="pointer-events-none absolute inset-0 md:hidden"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0) 32%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.12) 66%, rgba(0,0,0,0) 76%)",
+            "linear-gradient(180deg, rgba(0,0,0,0) 48%, rgba(0,0,0,0.28) 72%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
-      <div className="site-pad pointer-events-none relative z-10 flex min-h-[88svh] flex-col items-start justify-end pb-[35svh] pt-[61px] text-left md:pb-20 md:pt-[69px]">
+      <div className="site-pad pointer-events-none relative z-10 flex min-h-[88svh] flex-col items-start justify-end pb-[76px] pt-[61px] text-left md:pb-20 md:pt-[69px]">
         <h1 className="hero-display text-white/95">
           <span className="block">Better living</span>
           <span className="block">where you belong.</span>

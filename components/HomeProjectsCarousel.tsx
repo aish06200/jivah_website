@@ -38,7 +38,7 @@ function HomeIcon({ className }: { className?: string }) {
 function CardArrowButton() {
   return (
     <span
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-forest text-white shadow-[0_4px_14px_rgba(214,112,62,0.35)] transition-transform duration-300 group-hover:translate-x-1 md:size-12"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-forest text-white shadow-[0_4px_14px_rgba(214,112,62,0.35)] transition-transform duration-300 group-hover:translate-x-1 md:size-12"
       aria-hidden
     >
       <svg className="size-[18px] md:size-5" viewBox="0 0 16 16" fill="none">
@@ -81,7 +81,7 @@ function ProjectCardBody({
         className={`relative overflow-hidden rounded-[8px] bg-paper ${
           compact
             ? "h-[280px] sm:h-[300px] md:h-[340px] lg:h-[380px]"
-            : "aspect-square w-full sm:aspect-[5/4] lg:aspect-[4/3]"
+            : "aspect-[5/4] w-full lg:aspect-[4/3]"
         }`}
       >
         <img
@@ -92,11 +92,11 @@ function ProjectCardBody({
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent transition-colors duration-500 group-hover:from-ink/90" />
 
         <div
-          className={`absolute inset-x-0 bottom-0 p-5 md:p-6 ${
+          className={`absolute inset-x-0 bottom-0 p-4 md:p-6 ${
             compact ? "flex flex-col gap-4" : "flex items-end justify-between gap-4"
           }`}
         >
-          <div className={`flex min-w-0 flex-col gap-4 ${compact ? "" : "flex-1"}`}>
+          <div className={`flex min-w-0 flex-col ${compact ? "gap-4" : "flex-1 gap-3 md:gap-4"}`}>
             <p
               className={`font-semibold leading-none tracking-[-0.03em] ${
                 compact ? "text-[20px] md:text-[24px]" : "text-[20px] md:text-[28px]"
@@ -108,21 +108,21 @@ function ProjectCardBody({
             >
               {project.startingPrice}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
               <span
                 className={`inline-flex items-center gap-2 rounded-full border border-white/35 bg-transparent font-medium leading-4 text-white ${
-                  compact ? "px-2.5 py-1.5 text-[12px]" : "px-3.5 py-2 text-[16px]"
+                  compact ? "px-2.5 py-1.5 text-[12px]" : "px-3 py-1.5 text-[13px] md:px-3.5 md:py-2 md:text-[16px]"
                 }`}
               >
-                <HomeIcon className={`text-white/80 ${compact ? "size-3" : "size-4"}`} />
+                <HomeIcon className={`text-white/80 ${compact ? "size-3" : "size-3.5 md:size-4"}`} />
                 {project.typology}
               </span>
               <span
                 className={`inline-flex items-center gap-2 rounded-full border border-white/35 bg-transparent font-medium leading-4 text-white ${
-                  compact ? "px-2.5 py-1.5 text-[12px]" : "px-3.5 py-2 text-[16px]"
+                  compact ? "px-2.5 py-1.5 text-[12px]" : "px-3 py-1.5 text-[13px] md:px-3.5 md:py-2 md:text-[16px]"
                 }`}
               >
-                <PinIcon className={`text-white/80 ${compact ? "size-3" : "size-4"}`} />
+                <PinIcon className={`text-white/80 ${compact ? "size-3" : "size-3.5 md:size-4"}`} />
                 {project.city}
               </span>
             </div>
@@ -203,7 +203,7 @@ export function HomeProjectsGrid({
 export function HomeProjectsCarousel({ cards }: { cards: HomeProjectCard[] }) {
   return (
     <>
-      <div className="site-pad mt-16 flex flex-col gap-10 md:hidden">
+      <div className="site-pad mt-8 flex flex-col gap-9 md:hidden">
         {cards.map((project) => (
           <ProjectCard key={project.slug} project={project} className="w-full" />
         ))}

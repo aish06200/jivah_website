@@ -174,7 +174,7 @@ export function Header() {
 
           <div className="flex items-center justify-self-end gap-2 sm:gap-3">
             <LanguageSelector className="hidden lg:block" />
-            <BookVisitButton className="btn-pill btn-forest hidden lg:inline-flex">Schedule a Visit</BookVisitButton>
+            <BookVisitButton className="btn-pill btn-forest btn-sm whitespace-nowrap">Schedule a Visit</BookVisitButton>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}

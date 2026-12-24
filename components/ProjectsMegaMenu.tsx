@@ -78,9 +78,9 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
   return (
     <div className="px-8 py-8 lg:px-10">
       <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-[minmax(0,1fr)_250px] lg:gap-12">
-        <div>
+        <div className="flex flex-col">
           <p className="text-[11px] font-semibold tracking-[0.16em] text-ink/45 uppercase">Active projects</p>
-          <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-5 grid flex-1 gap-5 sm:grid-cols-2">
             {signatureHomes.map((project) => {
               const facts = [{ label: "Homes", value: project.typology }, ...projectFacts(project)];
               return (
@@ -90,7 +90,7 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
                     onClick={onNavigate}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(18,22,29,0.28)]"
                   >
-                    <span className="relative block aspect-[16/8] overflow-hidden bg-ink/5">
+                    <span className="relative block aspect-[16/8] flex-1 overflow-hidden bg-ink/5">
                       <Image
                         src={project.image}
                         alt=""
@@ -122,7 +122,7 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
                       ))}
                     </dl>
 
-                    <span className="mt-auto flex items-center justify-between border-t border-ink/[0.08] px-4 py-3 text-[14px] font-semibold text-forest">
+                    <span className="flex items-center justify-between border-t border-ink/[0.08] px-4 py-3 text-[14px] font-semibold text-forest">
                       View project
                       <span className="grid size-7 place-items-center rounded-full bg-forest/10 transition-colors group-hover:bg-forest group-hover:text-white">
                         <svg className="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -139,15 +139,15 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
 
         <div className="flex flex-col">
           <p className="text-[11px] font-semibold tracking-[0.16em] text-ink/45 uppercase">All projects</p>
-          <ul className="mt-5 divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
+          <ul className="mb-4 mt-4 divide-y divide-ink/[0.08] border-y border-ink/[0.08]">
             {statusLinks.map((item) => (
               <li key={item.status}>
-                <Link href={item.href} onClick={onNavigate} className="group flex items-center justify-between gap-4 py-4">
+                <Link href={item.href} onClick={onNavigate} className="group flex items-center justify-between gap-4 py-2.5">
                   <span>
-                    <span className="block text-[18px] font-medium leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-forest">
+                    <span className="block text-[16px] font-medium leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-forest">
                       {item.label}
                     </span>
-                    <span className="mt-1 block text-[13px] text-ink/50">{item.note}</span>
+                    <span className="mt-0.5 block text-[12px] text-ink/50">{item.note}</span>
                   </span>
                   <svg className="size-4 shrink-0 text-ink/35 transition-all group-hover:translate-x-0.5 group-hover:text-forest" viewBox="0 0 16 16" fill="none" aria-hidden>
                     <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -157,10 +157,10 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
             ))}
           </ul>
 
-          <div className="mt-6 rounded-2xl bg-[#f7f3ec] p-5">
+          <div className="mt-auto rounded-2xl bg-[#f7f3ec] p-4">
             <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] text-ink">See a home in person</p>
-            <p className="mt-1 text-[13px] leading-[1.45] text-ink/55">Pick a project and a time that suits you.</p>
-            <BookVisitButton onClick={onNavigate} className="btn-pill btn-forest mt-4 w-full justify-center">
+            <p className="mt-0.5 text-[12px] leading-[1.45] text-ink/55">Pick a project and a time that suits you.</p>
+            <BookVisitButton onClick={onNavigate} className="btn-pill btn-forest mt-3 w-full justify-center">
               Book a visit
             </BookVisitButton>
           </div>

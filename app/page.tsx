@@ -29,10 +29,10 @@ export default function Home() {
       <Hero />
       <HeroMetricsSection />
 
-      <section id="projects" className="border-b border-line/60 bg-white py-16 md:py-[120px]">
+      <section id="projects" className="border-b border-line/60 bg-white py-12 md:py-[120px]">
         <div className="site-pad flex items-center justify-between gap-6">
           <h2 className="section-heading text-ink">Projects</h2>
-          <Link href="/projects/delivered/" className="btn-pill btn-forest shrink-0 px-6 py-3 md:px-7">
+          <Link href="/projects/delivered/" className="btn-pill btn-forest btn-sm shrink-0">
             View all projects
           </Link>
         </div>

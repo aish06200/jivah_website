@@ -23,14 +23,15 @@ export function Footer() {
   return (
     <footer className="bg-white px-3 pb-3 pt-3 md:px-5 md:pb-5 md:pt-4">
       <div className="overflow-hidden rounded-[32px] bg-forest text-white md:rounded-[48px]">
-        <div className="relative z-10 site-pad grid gap-12 pb-12 pt-12 md:grid-cols-3 md:items-start md:gap-10 md:pb-16 md:pt-16 lg:gap-16">
-          <div className="max-w-[36ch]">
+        {/* Phones and tablets: the brand block across the top, links and contact side by side under it; three columns from md (tablet) */}
+        <div className="relative z-10 site-pad grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-10 sm:gap-x-10 md:grid-cols-3 md:items-start md:gap-x-10 md:pb-14 md:pt-14 lg:gap-16 lg:pb-16 lg:pt-16">
+          <div className="col-span-2 max-w-[40ch] md:col-span-1 md:max-w-[36ch]">
             <Logo footer />
-            <p className="footer-body mt-6 text-[15px] text-white/80 md:text-[16px]">
+            <p className="footer-body mt-5 text-[15px] text-white/80 md:mt-6 md:text-[16px]">
               Homes planned around the way families already live — mixed-use
               neighbourhoods with everyday life downstairs.
             </p>
-            <ul className="mt-7 flex gap-2.5" aria-hidden="true">
+            <ul className="mt-6 flex gap-2.5 md:mt-7" aria-hidden="true">
               {socials.map((item) => (
                 <li key={item.label}>
                   <span className="flex size-8 items-center justify-center rounded-full bg-white text-ink">
@@ -41,9 +42,9 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Footer">
+          <nav aria-label="Footer" className="min-w-0">
             <p className="footer-kicker text-[12px] font-medium uppercase">Extra links</p>
-            <ul className="footer-body mt-5 space-y-3 text-[15px] text-white/70">
+            <ul className="footer-body mt-4 space-y-2.5 text-[14px] text-white/70 md:mt-5 md:space-y-3 md:text-[15px]">
               {extraLinks.map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="transition-opacity hover:text-white">
@@ -54,9 +55,9 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="min-w-0">
             <p className="footer-kicker text-[12px] font-medium uppercase">Contact</p>
-            <ul className="footer-body mt-5 space-y-3 text-[15px] text-white/70">
+            <ul className="footer-body mt-4 space-y-2.5 text-[14px] text-white/70 md:mt-5 md:space-y-3 md:text-[15px]">
               <li className="max-w-[24ch]">{headOffice.address}</li>
               <li>
                 <a href={`tel:${headOffice.phone.replace(/\s/g, "")}`} className="transition-opacity hover:text-white">
