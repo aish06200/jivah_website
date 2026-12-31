@@ -37,7 +37,7 @@ export function AssetDownloadSection({
         <a
           href={withBase(zip.path)}
           download={zip.filename}
-          className="btn-pill btn-forest mt-6 inline-flex items-center gap-2 px-6 py-3 text-[15px] font-semibold"
+          className="btn mt-6 inline-flex items-center gap-2 px-6 py-3 text-[15px] font-semibold"
         >
           <DownloadIcon />
           {zip.label}

@@ -6,15 +6,15 @@ import type { ProjectStatus } from "@/lib/types";
 
 const statusLinks: { href: string; label: string; status: ProjectStatus; note: string }[] = [
   { href: "/projects/active/", label: "Active", status: "ongoing", note: "Now selling" },
-  { href: "/projects/delivered/", label: "Delivered", status: "completed", note: "Homes people live in" },
+  { href: "/projects/delivered/", label: "Sold out", status: "completed", note: "Completed and lived in" },
   { href: "/projects/upcoming/", label: "Upcoming", status: "upcoming", note: "Launching soon" },
 ];
 
 /** Projects listed in the desktop and mobile menus (11 Dec: user - "remove downtown enclave and the signature keep only
  *  active projects and add more details about the project"). */
 const SIGNATURE_HOME_SLUGS = [
-  "jivah-gardens-nagpur", // Manor Garden
-  "jivah-grove-nashik", // Eco Ganga
+  "manor-garden", // Manor Garden
+  "eco-ganga", // Eco Ganga
 ];
 
 const signatureHomes = SIGNATURE_HOME_SLUGS.map((slug) => {
@@ -25,13 +25,13 @@ const signatureHomes = SIGNATURE_HOME_SLUGS.map((slug) => {
 
 /** Sales tag shown beside each project name (9 Dec: user - "sold out tags on all except Manor Garden and Eco Ganga - for
  *  those put the ongoing tags"; 10 Dec: "make ongoing to active"). */
-const ONGOING_SLUGS = new Set(["jivah-gardens-nagpur", "jivah-grove-nashik"]);
+const ONGOING_SLUGS = new Set(["manor-garden", "eco-ganga"]);
 
 function ProjectTag({ slug }: { slug: string }) {
   const ongoing = ONGOING_SLUGS.has(slug);
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2 py-1 text-[10px] font-semibold leading-none tracking-[0.1em] uppercase ${
+      className={`inline-flex shrink-0 items-center px-2 py-1 text-[10px] font-semibold leading-none tracking-[0.1em] uppercase ${
         ongoing ? "bg-forest/12 text-forest" : "bg-ink/[0.06] text-ink/55"
       }`}
     >
@@ -88,7 +88,7 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
                   <Link
                     href={`/projects/${project.slug}/`}
                     onClick={onNavigate}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(18,22,29,0.28)]"
+                    className="group flex h-full flex-col overflow-hidden bg-white ring-1 ring-ink/[0.08] transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(18,22,29,0.28)]"
                   >
                     <span className="relative block aspect-[16/8] flex-1 overflow-hidden bg-ink/5">
                       <Image
@@ -99,7 +99,7 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                       <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-forest uppercase shadow-sm">
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-forest uppercase shadow-sm">
                         <span className="size-1.5 rounded-full bg-forest" />
                         Active
                       </span>
@@ -124,7 +124,7 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
 
                     <span className="flex items-center justify-between border-t border-ink/[0.08] px-4 py-3 text-[14px] font-semibold text-forest">
                       View project
-                      <span className="grid size-7 place-items-center rounded-full bg-forest/10 transition-colors group-hover:bg-forest group-hover:text-white">
+                      <span className="grid size-7 place-items-center bg-forest/10 transition-colors group-hover:bg-forest group-hover:text-white">
                         <svg className="size-3.5" viewBox="0 0 16 16" fill="none" aria-hidden>
                           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -157,10 +157,10 @@ export function ProjectsMegaMenu({ onNavigate }: Props) {
             ))}
           </ul>
 
-          <div className="mt-auto rounded-2xl bg-[#f7f3ec] p-4">
+          <div className="mt-auto bg-[#f7f3ec] p-4">
             <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] text-ink">See a home in person</p>
             <p className="mt-0.5 text-[12px] leading-[1.45] text-ink/55">Pick a project and a time that suits you.</p>
-            <BookVisitButton onClick={onNavigate} className="btn-pill btn-forest mt-3 w-full justify-center">
+            <BookVisitButton onClick={onNavigate} className="btn mt-3 w-full justify-center">
               Book a visit
             </BookVisitButton>
           </div>

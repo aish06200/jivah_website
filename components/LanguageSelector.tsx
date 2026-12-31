@@ -66,7 +66,7 @@ export function LanguageSelector({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
-        className="inline-flex items-center gap-1.5 rounded-full border border-line/80 px-3 py-2 text-[14px] font-medium tracking-[-0.01em] text-ink/75 transition hover:border-line hover:text-ink"
+        className="btn btn-sm"
         onClick={() => setOpen((value) => !value)}
       >
         <span>{current.short}</span>
@@ -78,7 +78,7 @@ export function LanguageSelector({
           id={listboxId}
           role="listbox"
           aria-label="Choose language"
-          className={`absolute top-[calc(100%+0.5rem)] z-[70] min-w-[11.5rem] overflow-hidden rounded-[14px] border border-line/60 bg-white py-1 shadow-[0_16px_40px_rgba(18,22,29,0.12)] ${
+          className={`absolute top-[calc(100%+0.5rem)] z-[70] min-w-[11.5rem] overflow-hidden border border-line/60 bg-white py-1 shadow-[0_16px_40px_rgba(18,22,29,0.12)] ${
             menuAlign === "right" ? "right-0" : "left-0"
           }`}
         >

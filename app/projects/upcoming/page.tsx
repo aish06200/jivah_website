@@ -1,5 +1,4 @@
 import { ProjectsCatalogView } from "@/components/projects/ProjectsCatalogView";
-import { projects } from "@/lib/data";
 
 export const metadata = {
   title: "Upcoming projects",
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function UpcomingProjectsPage() {
-  return <ProjectsCatalogView variant="upcoming" allProjects={projects} />;
+  return <ProjectsCatalogView variant="upcoming" />;
 }

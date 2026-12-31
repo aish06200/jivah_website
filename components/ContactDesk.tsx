@@ -134,7 +134,7 @@ export function ContactDesk({
                 </span>
                 <span
                   aria-hidden
-                  className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full text-[18px] leading-none transition-colors ${
+                  className={`mt-0.5 flex size-8 shrink-0 items-center justify-center text-[18px] leading-none transition-colors ${
                     isOpen ? "bg-forest text-white" : "bg-paper text-ink"
                   }`}
                 >

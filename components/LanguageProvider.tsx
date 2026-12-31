@@ -74,7 +74,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     <LanguageContext.Provider value={value}>
       {translating ? (
         <div className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center pt-3">
-          <span className="rounded-full bg-ink/85 px-3 py-1.5 text-[12px] font-medium tracking-[0.02em] text-white">
+          <span className=" bg-ink/85 px-3 py-1.5 text-[12px] font-medium tracking-[0.02em] text-white">
             Translating…
           </span>
         </div>

@@ -27,7 +27,7 @@ export function BlogPostCard({
       href={post.href}
       className={`group flex h-full min-w-0 flex-col ${className}`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-paper md:rounded-[20px]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-paper ">
         <Image
           src={withBase(post.image)}
           alt=""

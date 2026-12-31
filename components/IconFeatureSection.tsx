@@ -37,7 +37,7 @@ function SectionKicker({
 
 export function FeatureIconBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-forest text-white shadow-[0_10px_24px_-16px_rgba(214,112,62,0.55)]">
+    <span className="flex size-12 shrink-0 items-center justify-center bg-forest text-white shadow-[0_10px_24px_-16px_rgba(214,112,62,0.55)]">
       {children}
     </span>
   );
@@ -52,7 +52,7 @@ function InlineFeatureCard({
   if (!Icon) return null;
 
   return (
-    <article className="flex h-full flex-col rounded-md bg-[#f7f7f7] px-7 py-[26px]">
+    <article className="flex h-full flex-col bg-[#f7f7f7] px-7 py-[26px]">
       <div className="flex gap-5">
         <FeatureIconBadge>
           <Icon />
@@ -85,7 +85,7 @@ function StackedFeatureCard({
   if (!iconSrc && !Icon) return null;
 
   return (
-    <article className="flex flex-col gap-3 rounded-md bg-[#f7f7f7] px-6 py-7 md:min-h-[240px] md:gap-10 md:px-7 md:py-[26px] lg:gap-12">
+    <article className="flex flex-col gap-3 bg-[#f7f7f7] px-6 py-7 md:min-h-[240px] md:gap-10 md:px-7 md:py-[26px] lg:gap-12">
       <div className="flex items-start gap-3 md:flex-col md:gap-12">
         {iconSrc ? (
           <Image

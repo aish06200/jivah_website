@@ -53,7 +53,7 @@ function DeskCardButton({
       aria-pressed={variant === "select" ? selected : undefined}
       onClick={onClick}
       className={`group flex w-full items-center justify-between gap-4 text-left transition-colors ${
-        variant === "accordion" ? "p-5 md:p-6" : "rounded-[16px] border p-5 md:p-6"
+        variant === "accordion" ? "p-5 md:p-6" : "border p-5 md:p-6"
       } ${
         variant === "select"
           ? selected
@@ -73,7 +73,7 @@ function DeskCardButton({
         <span className="mt-1 block text-[14px] leading-relaxed text-muted">{hint}</span>
       </span>
       <span
-        className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-[18px] leading-none transition-colors ${
+        className={`flex size-9 shrink-0 items-center justify-center border text-[18px] leading-none transition-colors ${
           selected
             ? "border-forest bg-forest text-white"
             : "border-line bg-paper text-ink group-hover:border-forest/30"
@@ -149,7 +149,7 @@ export function ContactPageBody({ initial = "home-buyer" }: { initial?: ContactD
               return (
                 <li
                   key={item.id}
-                  className={`overflow-hidden rounded-[16px] border transition-colors ${
+                  className={`overflow-hidden border transition-colors ${
                     expanded ? "border-forest bg-paper" : "border-line bg-white"
                   }`}
                 >
@@ -222,7 +222,7 @@ export function ContactPageBody({ initial = "home-buyer" }: { initial?: ContactD
             {desk ? (
               <ContactDeskForm desk={desk} layout="card" intent={intent} />
             ) : (
-              <p className="rounded-[16px] border border-line bg-paper px-6 py-8 text-[15px] leading-relaxed text-muted">
+              <p className="border border-line bg-paper px-6 py-8 text-[15px] leading-relaxed text-muted">
                 Choose an enquiry type on the left to open the form.
               </p>
             )}

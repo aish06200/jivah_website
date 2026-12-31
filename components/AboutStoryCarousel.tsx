@@ -35,7 +35,29 @@ const SLIDES: AboutStorySlide[] = [
     image: "/images/figma/about/design-first.png",
     imageAlt: "Modern Jivah homes with warm timber cladding",
     imageClassName: "object-left",
-    cta: { href: "/why-jivah/", label: "Our philosophy" },
+    cta: { href: "/#why-jivah", label: "Our philosophy" },
+  },
+  // 24 Dec: user asked for two more relevant slides - what we have handed over, and what is being built now (facts from lib/data.ts)
+  {
+    kicker: "Delivered",
+    title: "Homes families already live in.",
+    paragraphs: [
+      "The Signature in Behala, Eco Ganga in Konnagar, Downtown Enclave in Tamluk — finished, handed over and lived in, with the grocer and the evening walk already part of the week.",
+    ],
+    image: "/images/projects/the-signature/entrance.jpg",
+    imageAlt: "Entrance of The Signature, a Jivah building in Behala, Kolkata",
+    cta: { href: "/projects/delivered/", label: "Delivered homes" },
+  },
+  {
+    // 24 Dec: user - "why is this in the about" (a Manor Garden project slide); replaced with how Jivah works
+    kicker: "Our promise",
+    title: "Clear from the first visit to the keys.",
+    paragraphs: [
+      "RERA numbers, prices and timelines published up front, a homebuyer guide written for first-time buyers, and a team that stays on after handover.",
+    ],
+    image: "/images/projects/downtown-enclave/lawn-life.jpg",
+    imageAlt: "Families on the lawn at a Jivah neighbourhood",
+    cta: { href: "/guide/", label: "Homebuyer guide" },
   },
 ];
 
@@ -81,7 +103,7 @@ function CarouselNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-[#172023] shadow-[0_8px_24px_rgba(18,22,29,0.08)] transition hover:border-[#172023]/20 hover:bg-[#172023] hover:text-white"
+      className="flex size-11 shrink-0 items-center justify-center border border-line bg-white text-[#172023] shadow-[0_8px_24px_rgba(18,22,29,0.08)] transition hover:border-[#172023]/20 hover:bg-[#172023] hover:text-white"
     >
       {children}
     </button>
@@ -171,7 +193,7 @@ export function AboutStoryCarousel() {
 
               <div className="relative z-10 lg:absolute lg:inset-x-10 lg:bottom-0 lg:translate-y-1/2">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-                  <div className="w-full max-w-[720px] rounded-[20px] border border-line/40 bg-white p-6 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-8">
+                  <div className="w-full max-w-[720px] border border-line/40 bg-white p-6 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-8">
                     <SectionKicker>{slide.kicker}</SectionKicker>
                     <h2 className="section-heading mt-3 text-[#172023]">
                       {slide.title}
@@ -187,7 +209,7 @@ export function AboutStoryCarousel() {
                     {slide.cta ? (
                       <Link
                         href={slide.cta.href}
-                        className="btn-pill btn-forest mt-6 inline-flex px-8 py-[17px] text-[16px]"
+                        className="btn mt-6 inline-flex px-8 py-[17px] text-[16px]"
                       >
                         {slide.cta.label}
                       </Link>

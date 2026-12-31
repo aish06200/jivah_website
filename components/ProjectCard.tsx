@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: Project; index?: number }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative block aspect-[16/10] overflow-hidden rounded-2xl bg-paper md:aspect-square"
+      className="group relative block aspect-[16/10] overflow-hidden bg-paper md:aspect-square"
     >
       {/* Native img: next/image fill + lazy-load often fails to paint on iOS. */}
       <img

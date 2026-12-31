@@ -20,7 +20,7 @@ const PER_PAGE = 3;
 
 function CategoryPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink">
+    <span className="inline-flex items-center gap-2 bg-paper px-3 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink">
       <span className="size-1.5 shrink-0 rounded-full bg-forest" aria-hidden />
       {label}
     </span>
@@ -42,7 +42,7 @@ function ArrowButton({
       disabled={disabled}
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous articles" : "Next articles"}
-      className="flex size-10 items-center justify-center rounded-full border border-line/80 text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-35"
+      className="flex size-10 items-center justify-center border border-line/80 text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-35"
     >
       <svg
         width="16"
@@ -98,9 +98,9 @@ export function BuyerGuidesSection({ posts }: { posts: BuyerGuidePost[] }) {
           <Link
             key={item.slug}
             href={item.href}
-            className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line/70 bg-white p-3 transition-shadow hover:shadow-[0_12px_40px_rgba(18,22,29,0.06)]"
+            className="group flex h-full flex-col overflow-hidden border border-line/70 bg-white p-3 transition-shadow hover:shadow-[0_12px_40px_rgba(18,22,29,0.06)]"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-paper">
+            <div className="relative aspect-[16/10] overflow-hidden bg-paper">
               <Image
                 src={withBase(item.image)}
                 alt=""

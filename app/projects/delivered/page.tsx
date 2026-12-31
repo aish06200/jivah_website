@@ -1,7 +1,7 @@
 import { DeliveredProjectsView } from "@/components/DeliveredProjectsView";
 
 export const metadata = {
-  title: "Recent deliveries",
+  title: "Sold out projects",
   description:
     "Completed Jivah neighbourhoods — mixed-use homes handed over with groceries, gardens and everyday life built in.",
 };

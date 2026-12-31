@@ -1,37 +1,34 @@
+import { BrandIcon, type BrandIconName } from "@/components/BrandIcon";
+import { RollingNumber } from "@/components/Reveal";
 import { heroMetrics } from "@/lib/data";
 
-function MetricStat({ stat, oneLine = false }: { stat: (typeof heroMetrics)[number]; oneLine?: boolean }) {
-  return (
-    <>
-      <p className="text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink tabular-nums">
-        {stat.value}
-        {"suffix" in stat && stat.suffix ? (
-          <span className="ml-0.5 text-[0.72em] font-semibold">{stat.suffix}</span>
-        ) : null}
-      </p>
-      <p
-        className={`mt-2 text-[10px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-ink/65 ${
-          oneLine ? "whitespace-nowrap" : "text-balance"
-        }`}
-      >
-        {stat.label.replace("sq ft", "sq\u00a0ft")}
-      </p>
-    </>
-  );
-}
+const ICONS: BrandIconName[] = ["years", "area", "families", "partners"];
+const label = (text: string) => text.replace("sq ft", "sq\u00a0ft");
 
+/** Stats, the foot of the first screen (app/page.tsx sizes hero + stats to the viewport).
+ *  Phones: a ribbon that moves along on its own (25 Dec: user - "like a ribbon as we had earlier").
+ *  Tablet and up: one white card across the foot of the hero photo, which leaves 64px for the overlap (Hero.tsx).
+ *  Icon and number both start at the top (items-start): the top of the shape meets the top of the figure.
+ *  25 Dec, rejected by the user: line-art icons, a thin strip on desktop, figures under top rules, one giant 40+. White background and rolling
+ *  numbers stay. The visible figures are decorative for screen readers; the sr-only list carries the real text. */
 export function HeroMetricsSection() {
   return (
-    <section aria-label="Company metrics" className="border-y border-line/60 bg-white">
-      {/* Phones: an endless banner. Two identical groups, each item padded the same on both sides with a thin divider,
-          so the -50% loop joins without a jump. */}
-      <div className="hero-metrics-marquee relative overflow-hidden py-5 md:hidden" aria-hidden>
-        <div className="hero-metrics-track flex w-max">
+    <section aria-label="Company metrics" className="relative z-10 shrink-0 bg-white md:pb-8">
+      {/* two identical groups, so the -50% loop joins without a jump */}
+      <div className="stats-ribbon overflow-hidden border-b border-line/60 py-4 md:hidden" aria-hidden>
+        <div className="stats-ribbon-track flex w-max">
           {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {heroMetrics.map((stat) => (
-                <div key={stat.label} className="flex shrink-0 flex-col border-r border-ink/10 px-7">
-                  <MetricStat stat={stat} oneLine />
+            <div key={copy} className="flex shrink-0">
+              {heroMetrics.map((stat, i) => (
+                <div key={stat.label} className="flex shrink-0 items-start gap-3 border-r border-line px-5">
+                  <BrandIcon name={ICONS[i]} className="size-8" />
+                  <div>
+                    <div className="flex items-start font-serif text-ink">
+                      <RollingNumber value={stat.value} className="text-[24px] tracking-[-0.015em]" />
+                      <span className="ml-0.5 mt-[0.15em] text-[15px] leading-none text-forest">{stat.suffix}</span>
+                    </div>
+                    <p className="whitespace-nowrap text-[13px] leading-[1.3] text-muted">{label(stat.label)}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -39,41 +36,24 @@ export function HeroMetricsSection() {
         </div>
       </div>
 
-      {/* Tablets and small laptops: four centred cells in a row */}
-      <div className="site-pad hidden md:block xl:hidden" aria-hidden>
-        <div className="grid grid-cols-4">
-          {heroMetrics.map((stat, index) => (
+      <div className="site-pad hidden md:block" aria-hidden>
+        <div className="relative -mt-16 grid grid-cols-2 border-t-2 border-forest bg-white shadow-[0_18px_50px_-18px_rgba(18,22,29,0.22)] xl:grid-cols-[1fr_1fr_1fr_1.25fr]">
+          {heroMetrics.map((stat, i) => (
             <div
               key={stat.label}
-              className={`flex min-w-0 flex-col items-center px-3 py-6 text-center ${index > 0 ? "border-l border-ink/10" : ""}`}
+              className={`flex items-start gap-4 border-line px-6 py-5 xl:py-6 ${i % 2 ? "border-l" : ""} ${i > 1 ? "max-xl:border-t" : ""} ${i === 2 ? "xl:border-l" : ""}`}
             >
-              <MetricStat stat={stat} />
+              <BrandIcon name={ICONS[i]} className="size-10" />
+              <div className="min-w-0">
+                <div className="flex items-start font-serif text-ink">
+                  <RollingNumber value={stat.value} className="text-[34px] tracking-[-0.015em] xl:text-[38px]" />
+                  <span className="ml-0.5 mt-[0.15em] text-[21px] leading-none text-forest">{stat.suffix}</span>
+                </div>
+                <p className="text-[15px] leading-[1.3] text-muted xl:whitespace-nowrap">{label(stat.label)}</p>
+              </div>
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="site-pad hidden py-6 xl:block">
-        <dl className="grid grid-cols-4 gap-x-0 gap-y-0">
-          {heroMetrics.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={`flex min-w-0 flex-col items-center px-8 text-center lg:px-10 ${
-                index > 0 ? "border-l border-ink/12" : ""
-              }`}
-            >
-              <dd className="text-[clamp(1.625rem,2.6vw,2rem)] font-semibold leading-none tracking-[-0.02em] text-ink tabular-nums">
-                {stat.value}
-                {"suffix" in stat && stat.suffix ? (
-                  <span className="ml-0.5 text-[0.72em] font-semibold">{stat.suffix}</span>
-                ) : null}
-              </dd>
-              <dt className="mt-1.5 whitespace-nowrap text-[10px] font-medium uppercase leading-none tracking-[0.12em] text-ink/70 md:text-[11px]">
-                {stat.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <dl className="sr-only">
@@ -82,7 +62,7 @@ export function HeroMetricsSection() {
             <dt>{stat.label}</dt>
             <dd>
               {stat.value}
-              {"suffix" in stat && stat.suffix ? stat.suffix : ""}
+              {stat.suffix}
             </dd>
           </div>
         ))}

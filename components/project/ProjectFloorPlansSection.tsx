@@ -76,7 +76,7 @@ export function ProjectFloorPlansSection({ plans }: Props) {
           </div>
 
           <div className="order-2 w-full lg:order-1 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <div className="relative min-h-[min(88vw,480px)] w-full overflow-hidden rounded-2xl bg-paper lg:min-h-0 lg:overflow-visible lg:rounded-none lg:bg-transparent">
+            <div className="relative min-h-[min(88vw,480px)] w-full overflow-hidden bg-paper lg:min-h-0 lg:overflow-visible lg:rounded-none lg:bg-transparent">
               <Image
                 key={active.id}
                 src={withBase(active.image)}
@@ -101,7 +101,7 @@ export function ProjectFloorPlansSection({ plans }: Props) {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setActiveId(plan.id)}
-                      className={`rounded-lg px-7 py-2.5 text-[14px] font-medium transition md:px-9 md:text-[15px] ${
+                      className={`px-7 py-2.5 text-[14px] font-medium transition md:px-9 md:text-[15px] ${
                         selected
                           ? "bg-forest text-white"
                           : "bg-[#ece6dc] text-[#5c4a32] hover:bg-[#e3dacf]"
@@ -130,9 +130,9 @@ export function ProjectFloorPlansSection({ plans }: Props) {
                   {active.includes.map((item) => (
                     <li
                       key={item.label}
-                      className="flex flex-col gap-2.5 rounded-2xl border border-line/60 bg-paper p-4 md:flex-row md:items-center md:gap-3 md:rounded-xl md:px-4 md:py-3.5"
+                      className="flex flex-col gap-2.5 border border-line/60 bg-paper p-4 md:flex-row md:items-center md:gap-3 md:px-4 md:py-3.5"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-forest shadow-[0_2px_8px_rgba(18,22,29,0.06)]">
+                      <span className="flex size-9 shrink-0 items-center justify-center bg-white text-forest shadow-[0_2px_8px_rgba(18,22,29,0.06)]">
                         <IncludeIcon icon={item.icon} />
                       </span>
                       <span className="text-[14px] font-medium leading-snug text-ink md:text-[15px]">
@@ -143,7 +143,7 @@ export function ProjectFloorPlansSection({ plans }: Props) {
                 </ul>
               </div>
 
-              <Link href="/downloads/" className="btn-pill btn-forest mt-8 md:mt-10">
+              <Link href="/downloads/" className="btn mt-8 md:mt-10">
                 View Floor Plan
               </Link>
             </div>

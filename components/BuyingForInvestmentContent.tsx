@@ -61,8 +61,8 @@ function DeliveredIcon() {
 }
 
 const compareProjectSlugs = [
-  "jivah-greens-nashik",
-  "jivah-gardens-nagpur",
+  "downtown-enclave",
+  "manor-garden",
 ] as const;
 
 const investmentReasons: {
@@ -280,7 +280,7 @@ function ComparisonStatCell({
 
 function MobileCompareCard({ project }: { project: Project }) {
   return (
-    <article className="overflow-hidden rounded-[20px] border border-line/60 bg-white shadow-[0_8px_24px_rgba(18,22,29,0.06)]">
+    <article className="overflow-hidden border border-line/60 bg-white shadow-[0_8px_24px_rgba(18,22,29,0.06)]">
       <Link href={`/projects/${project.slug}/`} className="group block">
         <div className="relative aspect-[16/10] overflow-hidden bg-paper">
           <img
@@ -365,7 +365,7 @@ function InvestmentOpportunitiesSection() {
                   return (
                     <div key={project.slug} className="px-4 md:px-6" role="columnheader">
                       <Link href={`/projects/${project.slug}/`} className="group block text-center">
-                        <div className="relative mx-auto aspect-[16/10] max-w-[300px] overflow-hidden rounded-2xl bg-paper">
+                        <div className="relative mx-auto aspect-[16/10] max-w-[300px] overflow-hidden bg-paper">
                           <img
                             src={withBase(project.cardImage ?? project.image)}
                             alt={project.name}
@@ -435,7 +435,7 @@ function InvestmentOpportunitiesSection() {
           <div className="mt-6 flex justify-center md:mt-8">
             <Link
               href="/contact/?type=home-buyer&intent=investment"
-              className="btn-pill btn-forest inline-flex h-[52px] items-center justify-center px-8 text-[16px]"
+              className="btn inline-flex h-[52px] items-center justify-center px-8 text-[16px]"
             >
               Compare projects
             </Link>
@@ -480,13 +480,13 @@ function InvestmentClosingSection() {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/contact/?type=home-buyer&intent=investment"
-              className="btn-pill btn-white inline-flex h-[52px] min-w-[220px] items-center justify-center px-8 text-[16px]"
+              className="btn btn-white inline-flex h-[52px] min-w-[220px] items-center justify-center px-8 text-[16px]"
             >
               Get in touch
             </Link>
             <Link
               href="/downloads/"
-              className="btn-pill inline-flex h-[52px] min-w-[220px] items-center justify-center border border-white/70 bg-transparent px-8 text-[16px] font-medium text-white hover:bg-white/10 hover:opacity-100"
+              className="btn inline-flex h-[52px] min-w-[220px] items-center justify-center border border-white/70 bg-transparent px-8 text-[16px] font-medium text-white hover:bg-white/10 hover:opacity-100"
             >
               Download brochures
             </Link>
@@ -550,13 +550,13 @@ export function BuyingForInvestmentContent() {
             <div className="flex w-full max-w-[280px] flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 md:gap-4">
               <Link
                 href="/contact/?type=home-buyer&intent=investment"
-                className="btn-pill btn-white inline-flex h-11 w-full items-center justify-center px-6 text-[15px] sm:w-auto sm:min-w-[120px] md:h-[52px] md:min-w-[148px] md:px-8 md:text-[16px]"
+                className="btn btn-white inline-flex h-11 w-full items-center justify-center px-6 text-[15px] sm:w-auto sm:min-w-[120px] md:h-[52px] md:min-w-[148px] md:px-8 md:text-[16px]"
               >
                 Get in touch
               </Link>
               <Link
                 href="#opportunities"
-                className="inline-flex h-11 w-full items-center justify-center rounded-full border border-white/70 bg-transparent px-6 text-[15px] font-medium leading-4 text-white transition hover:bg-white/10 sm:w-auto sm:min-w-[120px] md:h-[52px] md:min-w-[148px] md:px-8 md:text-[16px]"
+                className="inline-flex h-11 w-full items-center justify-center border border-white/70 bg-transparent px-6 text-[15px] font-medium leading-4 text-white transition hover:bg-white/10 sm:w-auto sm:min-w-[120px] md:h-[52px] md:min-w-[148px] md:px-8 md:text-[16px]"
               >
                 View details
               </Link>

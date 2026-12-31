@@ -32,7 +32,7 @@ export function ProjectSitePlanSection({ project, sitePlanImage }: Props) {
         <img
           src={withBase(sitePlanImage)}
           alt={`${project.name} site plan`}
-          className="order-2 block h-auto w-full max-w-full rounded-[16px] md:order-1"
+          className="order-2 block h-auto w-full max-w-full md:order-1"
         />
 
         <div className="order-1 md:order-2">

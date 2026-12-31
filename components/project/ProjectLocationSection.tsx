@@ -63,7 +63,7 @@ const DEFAULT_ICONS: ProjectConnectivity["icon"][] = [
 ];
 
 const MAP_CLASS =
-  "min-h-[280px] w-full overflow-hidden rounded-[12px] bg-[#f5f0e8] shadow-[0_1px_0_rgba(18,22,29,0.04)] sm:min-h-[320px] lg:h-full lg:min-h-[480px]";
+  "min-h-[280px] w-full overflow-hidden bg-[#f5f0e8] shadow-[0_1px_0_rgba(18,22,29,0.04)] sm:min-h-[320px] lg:h-full lg:min-h-[480px]";
 
 export function ProjectLocationSection({ project }: Props) {
   const headline = project.locationSection?.headline ?? "Everything important, within reach.";
@@ -102,7 +102,7 @@ export function ProjectLocationSection({ project }: Props) {
 
                 return (
                   <li key={item.place} className="flex items-center gap-4 py-4 first:pt-5 last:pb-5">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f5f0e8] text-ink">
+                    <span className="flex size-11 shrink-0 items-center justify-center bg-[#f5f0e8] text-ink">
                       <ProximityIcon icon={icon} />
                     </span>
                     <div className="min-w-0 flex-1">

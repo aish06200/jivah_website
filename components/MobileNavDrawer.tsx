@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { BookVisitButton } from "@/components/BookVisitDialog";
+import { ArrowUpRight } from "@/components/Arrows";
 import { Logo } from "@/components/Logo";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { ProjectTag, projectFactsLine, projectSubline, signatureHomes, statusLinks } from "@/components/ProjectsMegaMenu";
@@ -20,10 +21,10 @@ const TIMING = { links: 80 };
 
 const mobileNavLinks = [
   { href: "/", label: "Home", match: ["/"] as const, exact: true },
-  { href: "/about/", label: "About", match: ["/about", "/why-jivah"] as const },
+  { href: "/about/", label: "About Us", match: ["/about"] as const },
   {
     href: "/contact/",
-    label: "Contact",
+    label: "Contact Us",
     match: ["/contact", "/channel-partner", "/partners"] as const,
   },
   { href: "/privacy/", label: "Legal", match: ["/privacy", "/terms", "/disclaimer"] as const },
@@ -112,7 +113,7 @@ function MobileNavDropdown({
         onClick={() => setOpen((value) => !value)}
       >
         <span
-          className={`text-[clamp(1.625rem,6.5vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] ${
+          className={`font-serif text-[clamp(1.875rem,7.5vw,2.375rem)] leading-[1.12] ${
             active ? "text-forest" : "text-ink"
           }`}
         >
@@ -194,7 +195,7 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`block text-[clamp(1.625rem,6.5vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] transition-opacity hover:opacity-50 ${
+            className={`block font-serif text-[clamp(1.875rem,7.5vw,2.375rem)] leading-[1.12] transition-opacity hover:opacity-50 ${
               pathname === "/" ? "text-forest" : "text-ink"
             }`}
             onClick={onClose}
@@ -289,7 +290,7 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`block text-[clamp(1.625rem,6.5vw,2.125rem)] font-semibold leading-[1.12] tracking-[-0.02em] transition-opacity hover:opacity-50 ${
+                className={`block font-serif text-[clamp(1.875rem,7.5vw,2.375rem)] leading-[1.12] transition-opacity hover:opacity-50 ${
                   active ? "text-forest" : "text-ink"
                 }`}
                 onClick={onClose}
@@ -314,14 +315,13 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
                   hello@jivah.in
                 </a>
               </li>
-              <li>
-                <a
-                  href={`tel:${headOffice.phone.replace(/\s/g, "")}`}
-                  className="text-ink transition-opacity hover:opacity-60"
-                >
-                  {headOffice.phone}
-                </a>
-              </li>
+              {headOffice.phones.map((phone) => (
+                <li key={phone}>
+                  <a href={`tel:${phone.replace(/\s/g, "")}`} className="text-ink transition-opacity hover:opacity-60">
+                    {phone}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -333,10 +333,10 @@ export function MobileNavDrawer({ pathname, onClose }: Props) {
 
         <div className="mt-8 border-t border-line/60 pt-6">
           <BookVisitButton
-            className="btn-pill btn-forest flex min-h-[52px] w-full items-center justify-center px-8 text-[16px] font-semibold"
+            className="btn flex min-h-[52px] w-full items-center justify-center px-8 text-[16px] font-semibold"
             onClick={onClose}
           >
-            Schedule a Visit
+            Enquire Now <ArrowUpRight />
           </BookVisitButton>
 
           <div className="mt-5">

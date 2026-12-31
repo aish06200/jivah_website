@@ -11,7 +11,7 @@ export function CommercialEnquiryForm({ layout = "default" }: { layout?: "defaul
 
   if (sent) {
     return (
-      <div className={isCard ? "rounded-[20px] bg-paper/70 px-6 py-10 md:px-8" : "rounded-lg bg-paper px-8 py-12"}>
+      <div className={isCard ? "bg-paper/70 px-6 py-10 md:px-8" : "bg-paper px-8 py-12"}>
         <p className="text-[28px] font-medium leading-[1.18] tracking-[-0.02em] text-ink md:text-[32px]">
           We&apos;ll call you shortly.
         </p>
@@ -58,7 +58,7 @@ export function CommercialEnquiryForm({ layout = "default" }: { layout?: "defaul
         required
         layout={layout}
       />
-      <button type="submit" className="btn-pill btn-forest mt-1 w-fit">
+      <button type="submit" className="btn mt-1 w-fit">
         Send message
       </button>
     </form>

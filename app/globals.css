@@ -27,10 +27,10 @@
   --color-line: var(--line);
   --color-forest: #d6703e;
   --color-forest-muted: var(--forest-muted);
-  /* Brand: Ranade (primary headlines), General Sans (body), Inter Tight (buttons) */
+  /* Newsreader (headlines, project names, big numbers), Figtree (everything else) */
   --font-sans: var(--font-jivah-sans);
   --font-display: var(--font-jivah-display);
-  --font-ui: var(--font-jivah-ui);
+  --font-ui: var(--font-jivah-sans);
   --font-serif: var(--font-jivah-display);
   --font-mono: var(--font-jivah-sans);
   --font-editorial: var(--font-jivah-display);
@@ -91,7 +91,7 @@ body {
   }
 
   .font-ui {
-    font-family: var(--font-jivah-ui);
+    font-family: var(--font-jivah-sans);
     letter-spacing: -0.02em;
   }
 
@@ -241,7 +241,6 @@ body {
   .article-cta-banner {
     position: relative;
     overflow: hidden;
-    border-radius: 28px;
     background:
       radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 255, 255, 0.08), transparent 70%),
       linear-gradient(165deg, #3a2418 0%, #12161d 55%, #2a1810 100%);
@@ -279,30 +278,32 @@ body {
   }
 
   /* ---- Type scale (7 Dec): one size set per role, used site-wide ----
-     H1  .page-title        page titles               34 / 46 / 56
-     H2  .section-heading   section titles            26 / 34 / 42
-     Hero .hero-display     homepage headline         34 / 56 / 76
+     H1  .page-title        page titles               36 / 46 / 56
+     H2  .section-heading   section titles            27 / 40 / 50
+     Hero .hero-display     homepage headline         28-38 on two lines / 44 / 58 on one line
      H3  .card-heading      card + list item titles   20 / 22 / 24
      H4  .item-heading      small feature/list titles 18 / 18 / 20
      .eyebrow               small caps labels         12
      Utilities (text-*, leading-*) still override these, since they sit in the components layer. */
-  /* H1/H2 in Ranade Light with tight tracking and balanced line breaks - reads cleaner and more refined at large sizes */
+  /* H1/H2 in Newsreader, on its display cut (opsz 72) so large sizes stay sharp */
   .page-title,
   .title-ui-page {
     font-family: var(--font-jivah-display);
-    font-size: 34px;
-    font-weight: 300;
+    font-size: 36px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 72;
     line-height: 1.08;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   .section-heading {
     font-family: var(--font-jivah-display);
-    font-size: 26px;
-    font-weight: 300;
+    font-size: 27px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 72;
     line-height: 1.12;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -320,14 +321,14 @@ body {
     line-height: 1.1;
   }
 
-  /* Phones: Ranade Regular at ~33px (two lines) - the Light cut at 34px looked thin and washed out over the photos */
   .hero-display {
     font-family: var(--font-jivah-display);
-    font-size: clamp(28px, 8.8vw, 40px);
+    font-size: clamp(28px, 9vw, 38px);
     font-weight: 400;
+    font-variation-settings: "opsz" 72;
     line-height: 1.06;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
   }
 
   .item-heading {
@@ -354,7 +355,7 @@ body {
     }
 
     .section-heading {
-      font-size: 34px;
+      font-size: 40px;
       line-height: 1.1;
     }
 
@@ -368,9 +369,8 @@ body {
     }
 
     .hero-display {
-      font-weight: 300;
-      font-size: 56px;
-      line-height: 1.02;
+      font-size: 44px;
+      line-height: 1.06;
     }
   }
 
@@ -382,7 +382,7 @@ body {
     }
 
     .section-heading {
-      font-size: 42px;
+      font-size: 50px;
       line-height: 1.08;
     }
 
@@ -396,8 +396,8 @@ body {
     }
 
     .hero-display {
-      font-size: 76px;
-      line-height: 1;
+      font-size: 58px;
+      line-height: 1.04;
     }
 
     .item-heading {
@@ -406,57 +406,95 @@ body {
   }
 }
 
-.btn-pill {
+/* Buttons (25 Dec: user - "change all the buttons to white, square"). White, square, orange line and text; fills orange on
+   hover. .btn-white sits on orange or dark bands, .btn-ghost over photos. Outside the layers, so it beats px-/text- utilities. */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  padding: 10px 18px;
-  font-family: var(--font-jivah-ui);
-  font-size: 14px;
+  gap: 10px;
+  min-height: 48px;
+  border: 1px solid var(--forest);
+  border-radius: 0;
+  background: #fff;
+  color: var(--forest);
+  padding: 12px 22px;
+  font-family: var(--font-jivah-sans);
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.btn-pill:hover {
-  opacity: 0.82;
-}
-
-.btn-pill.btn-forest {
+.btn:hover {
   background: var(--forest);
+  color: #fff;
 }
 
-/* A smaller pill on phones (header CTA, section links); full size from desktop. Set here, not with utilities,
-   because .btn-pill sits outside the layers and beats px-/py-/text- utilities. */
-.btn-pill.btn-sm {
-  padding: 9px 14px;
-  font-size: 12px;
+.btn svg {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 1024px) {
-  .btn-pill.btn-sm {
-    padding: 10px 18px;
-    font-size: 14px;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover svg:last-child:not(:first-child),
+  .btn:hover > svg:only-of-type {
+    transform: translateX(4px);
   }
 }
 
-.btn-pill.btn-forest:hover {
-  background: var(--accent-hover);
-  opacity: 1;
+.btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
-.btn-pill.btn-white {
-  background: #fff;
-  color: var(--forest);
+@media (max-width: 767px) {
+  .btn {
+    min-height: 44px;
+    padding: 10px 17px;
+    font-size: 14.5px;
+    gap: 8px;
+  }
 }
 
-.btn-pill.btn-white:hover {
+.btn.btn-sm {
+  min-height: 40px;
+  padding: 8px 13px;
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  .btn.btn-sm {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+
+.btn.btn-white {
+  border-color: #fff;
+}
+
+.btn.btn-white:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.btn.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  color: #fff;
+}
+
+.btn.btn-ghost:hover {
+  border-color: #fff;
   background: #fff;
-  opacity: 0.9;
+  color: var(--ink);
 }
 
 .icon-tint-forest {
@@ -466,7 +504,7 @@ body {
 
 .contact-field {
   width: 100%;
-  border-radius: 14px;
+  border-radius: 0;
   border: 1px solid var(--line);
   background: #fff;
   padding: 14px 16px;
@@ -497,6 +535,23 @@ body {
 
 .font-mono {
   font-family: var(--font-mono);
+}
+
+/* One rhythm for the space above and below every homepage section (25 Dec: user - "everything is too tightly packed") */
+:root {
+  --section-space: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-space: 7.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-space: 10rem;
+  }
 }
 
 .site-pad {
@@ -660,22 +715,182 @@ body {
   .about-gallery-track {
     animation: none;
   }
+}
 
-  .hero-metrics-track {
+/* Loader: the logo builds itself (timings in components/Preloader.tsx) */
+.loader-logo {
+  --loader-zoom: 2.5;
+  width: min(68vw, 270px);
+  aspect-ratio: 585 / 186;
+  transform-origin: 8.8% 35.5%;
+  animation: loader-settle 0.45s cubic-bezier(0.6, 0, 0.15, 1) 0.95s both;
+}
+
+.loader-tower {
+  animation: loader-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.loader-tower-tall {
+  animation-delay: 0.12s;
+}
+
+.loader-window {
+  animation:
+    loader-on 0.2s ease-out var(--on) both,
+    loader-off 0.2s ease-in 0.95s forwards;
+}
+
+.loader-word {
+  animation: loader-word 0.4s cubic-bezier(0.6, 0, 0.15, 1) 1s both;
+}
+
+/* starts with the mark alone, larger and centred on the screen */
+@keyframes loader-settle {
+  from {
+    transform: translate(41.2%, 14.5%) scale(var(--loader-zoom));
+  }
+}
+
+@keyframes loader-rise {
+  from {
+    transform: translateY(134px);
+  }
+}
+
+@keyframes loader-on {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loader-off {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes loader-word {
+  from {
+    clip-path: inset(0 82% 0 18%);
+  }
+  to {
+    clip-path: inset(0 0 0 18%);
+  }
+}
+
+@media (min-width: 768px) {
+  .loader-logo {
+    --loader-zoom: 2.2;
+    width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo,
+  .loader-tower,
+  .loader-word {
+    animation: none;
+  }
+
+  .loader-window {
+    display: none;
+  }
+}
+
+/* Hero headline and line: contrast from the letters, so the photo behind stays bright */
+.hero-words h1,
+.hero-words p {
+  text-shadow: 0 1px 2px rgba(10, 12, 10, 0.45), 0 1px 14px rgba(10, 12, 10, 0.45);
+}
+
+/* Stats ribbon on phones (components/HeroMetricsSection.tsx) */
+.stats-ribbon-track {
+  animation: stats-ribbon 26s linear infinite;
+}
+
+.stats-ribbon:active .stats-ribbon-track {
+  animation-play-state: paused;
+}
+
+@keyframes stats-ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-ribbon {
+    overflow-x: auto;
+  }
+
+  .stats-ribbon-track {
     animation: none;
   }
 }
 
-.hero-metrics-marquee {
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+/* Kolkata skyline (components/AboutSkyline.tsx): the city fades in, the two towers rise, a few windows warm up */
+.about-sky-city {
+  opacity: 0;
+  transition: opacity 1.8s ease-out;
 }
 
-.hero-metrics-track {
-  animation: about-gallery-scroll 26s linear infinite;
+.about-sky-tower {
+  transform: translateY(102%);
+  transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-metrics-marquee:hover .hero-metrics-track {
-  animation-play-state: paused;
+.about-sky[data-play="true"] .about-sky-city {
+  opacity: 1;
+}
+
+.about-sky[data-play="true"] .about-sky-tower {
+  transform: none;
+}
+
+.about-sky-window {
+  background: #ffd9a0;
+  opacity: 0;
+}
+
+.about-sky[data-play="true"] .about-sky-window {
+  animation: about-sky-window 10s ease-in-out infinite;
+}
+
+@keyframes about-sky-window {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  42% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-sky-tower {
+    transform: none;
+    transition: none;
+  }
+  .about-sky-city {
+    opacity: 1;
+    transition: none;
+  }
+  .about-sky[data-play="true"] .about-sky-window {
+    animation: none;
+  }
+}
+
+/* Phones: height of the Enquire Now bar fixed to the foot of the screen (components/EnquireBar.tsx) */
+:root {
+  --enquire-bar: 0px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --enquire-bar: calc(50px + env(safe-area-inset-bottom));
+  }
 }
 
 @keyframes amenity-card-in {
@@ -686,5 +901,71 @@ body {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+/* The east coast map (components/CoastMap.tsx) */
+.coast-map :is(.coast-base, .coast-lit, .coast-state text) {
+  opacity: 0;
+}
+
+.coast-base,
+.coast-lit {
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.coast-map[data-seen="true"] .coast-base {
+  animation: coast-land 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.coast-map[data-seen="true"] .coast-lit[data-on="true"] {
+  opacity: 1;
+}
+
+.coast-state {
+  cursor: pointer;
+  outline: none;
+}
+
+.coast-state text {
+  fill: #6f665c;
+  font-family: var(--font-jivah-display);
+  font-size: 62px;
+  letter-spacing: -0.02em;
+  transition: fill 0.4s ease;
+}
+
+.coast-state:is(:hover, :focus-visible, [aria-pressed="true"]) text {
+  fill: #9a3f1b;
+}
+
+.coast-map[data-seen="true"] .coast-state text {
+  animation: coast-fade 0.7s ease calc(0.8s + var(--i) * 0.15s) forwards;
+}
+
+@keyframes coast-land {
+  from { opacity: 0; transform: translateY(-26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes coast-fade {
+  to { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .coast-state text {
+    font-size: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coast-map[data-seen] :is(.coast-base, .coast-state text) {
+    animation: none;
+    opacity: 1;
+  }
+
+  .coast-lit {
+    transition: none;
   }
 }

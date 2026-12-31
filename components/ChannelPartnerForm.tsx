@@ -26,7 +26,7 @@ export function ChannelPartnerForm({ layout = "default" }: { layout?: "default" 
 
   if (sent) {
     return (
-      <div className={isCard ? "rounded-[20px] bg-paper/70 px-6 py-10 md:px-8" : "rounded-lg bg-paper px-8 py-12"}>
+      <div className={isCard ? "bg-paper/70 px-6 py-10 md:px-8" : "bg-paper px-8 py-12"}>
         <p className="text-[36px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">Application received.</p>
         <p className="mt-4 max-w-md text-[18px] leading-[26px] text-muted">
           We’ll review your details and documents, then write back within a few working days.
@@ -93,7 +93,7 @@ export function ChannelPartnerForm({ layout = "default" }: { layout?: "default" 
 
       <button
         type="submit"
-        className={`btn-pill mt-2 w-fit px-7 py-3 text-[17px] ${layout === "card" ? "btn-forest" : ""}`}
+        className="btn mt-2 w-fit"
       >
         Submit
       </button>

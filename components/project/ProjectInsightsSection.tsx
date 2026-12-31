@@ -44,7 +44,7 @@ export function ProjectInsightsSection({ articles }: Props) {
 
           <Link
             href="/blog/"
-            className="btn-pill btn-forest shrink-0 self-start px-8 py-4 text-[16px] font-semibold lg:self-auto"
+            className="btn shrink-0 self-start px-8 py-4 text-[16px] font-semibold lg:self-auto"
           >
             Read all articles
           </Link>

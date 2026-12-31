@@ -1,47 +1,38 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { JivahAssistant } from "@/components/JivahAssistant";
 import { BookVisitProvider } from "@/components/BookVisitDialog";
+import { ScrollVisitPrompt } from "@/components/ScrollVisitPrompt";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Main } from "@/components/Main";
+import { EnquireBar } from "@/components/EnquireBar";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
-/** Brand secondary — body copy, UI labels, card titles (General Sans) */
-const generalSans = localFont({
-  src: "./fonts/GeneralSans-Variable.ttf",
+/** Body copy, labels, buttons (Figtree) */
+const figtree = localFont({
+  src: "./fonts/Figtree-Variable.woff2",
   variable: "--font-jivah-sans",
-  weight: "200 700",
+  weight: "300 900",
   display: "swap",
-  adjustFontFallback: false,
 });
 
-/** Brand primary — headlines, page titles, section H1/H2, hero (Ranade) */
-const ranade = localFont({
-  src: [
-    { path: "./fonts/Ranade-Light.otf", weight: "300", style: "normal" },
-    { path: "./fonts/Ranade-Regular.otf", weight: "400", style: "normal" },
-  ],
+/** Headlines, project names, big numbers (Newsreader) - 25 Dec: user picked font 8 from the board. */
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Variable.woff2",
   variable: "--font-jivah-display",
+  weight: "200 800",
   display: "swap",
-  adjustFontFallback: false,
-});
-
-/** Buttons & compact CTAs (Familjen Grotesk role in brand guide) */
-const interTight = localFont({
-  src: "./fonts/InterTight-VariableFont_wght.ttf",
-  variable: "--font-jivah-ui",
-  weight: "100 900",
-  display: "swap",
-  adjustFontFallback: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: {
-    default: "Jivah Realty — Better living where you belong.",
+    default: "Jivah Realty — Better living, where you belong.",
     template: "%s · Jivah Realty",
   },
   description:
@@ -59,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${generalSans.variable} ${ranade.variable} ${interTight.variable} h-full antialiased`}
+      className={`${figtree.variable} ${newsreader.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-white font-sans text-ink">
@@ -69,6 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             <Main>{children}</Main>
             <Footer />
+            <EnquireBar />
+            <ScrollVisitPrompt />
+            <JivahAssistant />
           </BookVisitProvider>
         </LanguageProvider>
       </body>

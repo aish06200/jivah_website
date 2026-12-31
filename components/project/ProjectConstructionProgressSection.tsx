@@ -45,14 +45,14 @@ export function ProjectConstructionProgressSection({ project }: Props) {
               </p>
 
               {!isComplete ? (
-                <Link href="/enquire/" className="btn-pill btn-forest mt-8">
+                <Link href="/enquire/" className="btn mt-8">
                   Book a site visit
                 </Link>
               ) : null}
             </div>
 
             {progress ? (
-              <div className="mt-8 rounded-[16px] border border-line bg-paper/40 p-5 md:p-6">
+              <div className="mt-8 border border-line bg-paper/40 p-5 md:p-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
                     <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-muted">
@@ -107,7 +107,7 @@ export function ProjectConstructionProgressSection({ project }: Props) {
                     </div>
 
                     {update.image ? (
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-paper md:aspect-[5/4]">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-paper md:aspect-[5/4]">
                         <Image
                           src={withBase(update.image)}
                           alt={`${update.title} — ${project.name}`}

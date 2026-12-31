@@ -3,7 +3,7 @@ import type { ProjectStatus } from "./types";
 export type ProjectsCatalogVariant = "active" | "delivered" | "upcoming";
 
 /** Active (under construction) projects shown on the homepage `#projects` and /projects/active/. Everything else is Delivered. */
-export const ACTIVE_FEATURED_SLUGS = ["jivah-gardens-nagpur"] as const;
+export const ACTIVE_FEATURED_SLUGS = ["manor-garden"] as const;
 
 type CatalogPageConfig = {
   variant: ProjectsCatalogVariant;

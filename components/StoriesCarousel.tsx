@@ -11,7 +11,7 @@ type StoryItem = {
   excerpt: string;
   image: string;
   category?: string;
-  /** Head-and-shoulders photo portrait shown beside the name. */
+  /** Drawn portrait shown beside the name. */
   portrait?: string;
 };
 
@@ -64,38 +64,28 @@ function StoryQuoteCard({
 
   return (
     <article
-      className={`flex min-h-[320px] flex-col overflow-hidden rounded-[12px] bg-paper ring-1 ring-ink/8 md:min-h-[360px] md:rounded-[16px] ${className}`}
+      className={`flex min-h-[320px] flex-col overflow-hidden bg-paper ring-1 ring-ink/8 md:min-h-[360px] ${className}`}
     >
-      {/* 11 Dec: user - "we def need some design or element here". The blurred photo strip became a brand header: a warm
-          terracotta wash with Jivah's two-bar mark drawn large and faint off the corner, and the quote in a badge on the edge. */}
-      <div className="relative h-[112px] shrink-0 overflow-hidden bg-[linear-gradient(135deg,#F8E4D6_0%,#FBF1EA_45%,#FAFAFA_100%)] sm:h-[124px]">
-        <motion.svg
-          viewBox="0 0 48 36"
-          className="absolute -bottom-8 right-4 h-[112px] text-forest/[0.18] sm:h-[118px] md:right-6"
-          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
+      {/* 24 Dec: user - "add the property images instead of the j on top": a photo of the project the story comes from */}
+      <div className="relative h-[150px] shrink-0 overflow-hidden bg-[#F4E6DC] sm:h-[168px]">
+        <motion.img
+          src={withBase(story.image)}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_45%]"
+          initial={reduceMotion ? false : { scale: 1.06 }}
+          whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          aria-hidden
-        >
-          <path d="M14 32V14L20 10V32H14Z" fill="currentColor" />
-          <path d="M28 32V8L34 4V32H28Z" fill="currentColor" />
-        </motion.svg>
-        <svg className="absolute inset-0 h-full w-full text-forest/[0.07]" aria-hidden>
-          <defs>
-            <pattern id="story-lines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
-              <line x1="0" y1="0" x2="0" y2="14" stroke="currentColor" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="45%" height="100%" fill="url(#story-lines)" />
-        </svg>
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/20 to-transparent" />
       </div>
 
       <div className="relative flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
         <span className="-mt-7 flex size-14 items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-12px_rgba(18,22,29,0.25)] ring-1 ring-ink/5">
           <QuoteIcon className="size-5 text-forest" />
         </span>
-        <p className="body-lede mt-6 flex-1 text-[17px] leading-[1.58] text-ink md:text-[18px] md:leading-[1.62]">
+        <p className="body-lede mt-6 flex-1 text-[15px] leading-[1.6] text-ink md:text-[18px] md:leading-[1.62]">
           {story.excerpt}
         </p>
         <div className="mt-7 flex items-center gap-4 border-t border-line/70 pt-5">
@@ -110,7 +100,7 @@ function StoryQuoteCard({
               <motion.img
                 src={withBase(story.portrait)}
                 alt=""
-                className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+                className="absolute inset-0 h-full w-full object-cover"
                 variants={{
                   hidden: { opacity: 0, scale: 0.86, y: 6 },
                   shown: { opacity: 1, scale: 1, y: 0 },
@@ -152,7 +142,7 @@ function CarouselNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition md:size-11 ${styles}`}
+      className={`flex size-10 shrink-0 items-center justify-center border transition md:size-11 ${styles}`}
     >
       {children}
     </button>

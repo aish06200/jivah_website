@@ -1,50 +1,29 @@
-import Link from "next/link";
+import { AboutStrip } from "@/components/AboutStrip";
 import { BuyerResourcesSection } from "@/components/BuyerResourcesSection";
 import { GrowingSection } from "@/components/GrowingSection";
 import { Hero } from "@/components/Hero";
 import { HeroMetricsSection } from "@/components/HeroMetricsSection";
-import { HomeProjectsCarousel } from "@/components/HomeProjectsCarousel";
 import { IntentBanner } from "@/components/IntentBanner";
+import { LifeAtJivah } from "@/components/LifeAtJivah";
+import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { WhyJivahSection } from "@/components/WhyJivahSection";
-import { projects } from "@/lib/data";
-
-/** Homepage "Projects": the two main projects only - Manor Garden and Eco Ganga (8 Dec: user - "only show two main projects",
- *  The Signature removed; cards squarer, not tall vertical). */
-const HOME_PROJECT_SLUGS = ["jivah-gardens-nagpur", "jivah-grove-nashik"] as const;
 
 export default function Home() {
-  const cards = HOME_PROJECT_SLUGS.map((slug) => {
-    const project = projects.find((p) => p.slug === slug);
-    if (!project) throw new Error(`Missing project: ${slug}`);
-    return {
-      ...project,
-      image: project.cardImage ?? project.image,
-      imageClass: "object-center",
-      linked: true as const,
-    };
-  });
-
   return (
     <>
-      <Hero />
-      <HeroMetricsSection />
-
-      <section id="projects" className="border-b border-line/60 bg-white py-12 md:py-[120px]">
-        <div className="site-pad flex items-center justify-between gap-6">
-          <h2 className="section-heading text-ink">Projects</h2>
-          <Link href="/projects/delivered/" className="btn-pill btn-forest btn-sm shrink-0">
-            View all projects
-          </Link>
-        </div>
-
-        <HomeProjectsCarousel cards={cards} />
-      </section>
-
+      {/* The first screen: hero + stats always fill the viewport exactly (25 Dec: user). On phones it stops at the Enquire bar.
+          Only windows too short for the words (landscape phones) scroll. */}
+      <div className="flex h-[calc(100svh-var(--enquire-bar))] min-h-[520px] flex-col md:min-h-[540px]">
+        <Hero />
+        <HeroMetricsSection />
+      </div>
+      <AboutStrip />
+      <ProjectsShowcase />
       <WhyJivahSection />
       <GrowingSection />
+      <LifeAtJivah />
       <BuyerResourcesSection />
       <IntentBanner />
     </>
   );
 }
-

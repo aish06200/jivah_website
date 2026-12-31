@@ -72,7 +72,7 @@ export function BlogArticleContent({ article }: Props) {
       </div>
 
       <figure className="site-pad mt-8 md:mt-10">
-        <div className="relative mx-auto aspect-[16/10] max-w-[1120px] overflow-hidden rounded-[20px] bg-paper md:rounded-[28px]">
+        <div className="relative mx-auto aspect-[16/10] max-w-[1120px] overflow-hidden bg-paper ">
           <Image
             src={withBase(article.image)}
             alt=""
@@ -105,7 +105,7 @@ export function BlogArticleContent({ article }: Props) {
             </p>
             <Link
               href="/contact/?type=home-buyer"
-              className="btn-pill btn-white mt-8 inline-flex px-8 py-3.5 text-[15px] font-semibold"
+              className="btn btn-white mt-8 inline-flex px-8 py-3.5 text-[15px] font-semibold"
             >
               Schedule a visit
             </Link>

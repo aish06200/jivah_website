@@ -38,7 +38,6 @@ const STATIC_PATHS = [
   "/resources/",
   "/services/",
   "/terms/",
-  "/why-jivah/",
   "/projects/active/",
   "/projects/delivered/",
   "/projects/upcoming/",

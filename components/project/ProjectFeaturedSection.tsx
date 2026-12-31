@@ -55,7 +55,7 @@ function CarouselNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-white text-ink shadow-sm transition hover:border-forest hover:bg-forest hover:text-white"
+      className="flex size-11 shrink-0 items-center justify-center border border-ink/15 bg-white text-ink shadow-sm transition hover:border-forest hover:bg-forest hover:text-white"
     >
       {children}
     </button>
@@ -155,7 +155,7 @@ export function ProjectFeaturedSection({ project, featured }: Props) {
 
                 <div className="absolute inset-x-4 bottom-0 z-10 translate-y-1/2 sm:inset-x-6 md:inset-x-10 lg:inset-x-12">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-                    <div className="min-w-0 w-full max-w-2xl rounded-[16px] bg-white p-5 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-6">
+                    <div className="min-w-0 w-full max-w-2xl bg-white p-5 shadow-[0_16px_48px_rgba(18,22,29,0.18)] md:p-6">
                       <h3 className="card-heading text-[24px] leading-[1.2] text-ink md:text-[28px] lg:text-[32px]">
                         {activeHighlight.title}
                       </h3>

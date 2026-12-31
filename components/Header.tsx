@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { BookVisitButton } from "@/components/BookVisitDialog";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown } from "./Arrows";
 import { Logo } from "./Logo";
 import { LanguageSelector } from "./LanguageSelector";
 import { MobileNavDrawer } from "./MobileNavDrawer";
@@ -20,22 +21,17 @@ import { ProjectsMegaMenu } from "./ProjectsMegaMenu";
 import { isResourcesActive, ResourcesMegaMenu } from "./ResourcesMegaMenu";
 import { withBase } from "@/lib/base";
 
-const otherNavLinks = [
-  { href: "/about", label: "About", match: ["/why-jivah", "/about"] },
-  {
-    href: "/contact",
-    label: "Contact",
-    match: ["/contact", "/channel-partner", "/partners"],
-  },
-] as const;
+/** Order and names from the user's 25 Dec mockup. */
+const aboutLink = { href: "/about/", label: "About Us", match: ["/about"] } as const;
+const contactLink = { href: "/contact/", label: "Contact Us", match: ["/contact", "/channel-partner", "/partners"] } as const;
 
 function isActive(pathname: string, match: readonly string[]) {
   return match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
 const navLinkClass = (active: boolean) =>
-  `text-[17px] font-medium tracking-[-0.01em] transition-colors ${
-    active ? "text-forest" : "text-ink/70 hover:text-ink"
+  `inline-flex items-center gap-1.5 whitespace-nowrap text-[17px] font-medium transition-colors ${
+    active ? "text-forest" : "text-ink hover:text-forest"
   }`;
 
 function NavLink({
@@ -82,7 +78,7 @@ function ProjectsNavItem({
         aria-expanded={open}
         className={navLinkClass(active)}
       >
-        Projects
+        Projects <ChevronDown />
       </Link>
     </div>
   );
@@ -106,7 +102,7 @@ function ResourcesNavItem({
         aria-expanded={open}
         className={navLinkClass(active)}
       >
-        Resources
+        Resources <ChevronDown />
       </Link>
     </div>
   );
@@ -152,7 +148,8 @@ export function Header() {
         <div className="site-pad grid grid-cols-[auto_1fr_auto] items-center py-3 md:py-4">
           <Logo />
 
-          <nav className="hidden items-center justify-center gap-8 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center justify-center gap-6 lg:flex xl:gap-10" aria-label="Primary">
+            <NavLink {...aboutLink} />
             <ProjectsNavItem
               open={projectsMenuOpen}
               onOpen={(value) => {
@@ -167,14 +164,14 @@ export function Header() {
                 if (value) setProjectsMenuOpen(false);
               }}
             />
-            {otherNavLinks.map((item) => (
-              <NavLink key={item.href} {...item} />
-            ))}
+            <NavLink {...contactLink} />
           </nav>
 
           <div className="flex items-center justify-self-end gap-2 sm:gap-3">
             <LanguageSelector className="hidden lg:block" />
-            <BookVisitButton className="btn-pill btn-forest btn-sm whitespace-nowrap">Schedule a Visit</BookVisitButton>
+            <BookVisitButton className="btn btn-sm whitespace-nowrap max-md:!hidden">
+              Enquire Now <ArrowUpRight />
+            </BookVisitButton>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -198,7 +195,7 @@ export function Header() {
               onMouseEnter={() => setProjectsMenuOpen(true)}
             >
               <div className="site-pad pb-4">
-                <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
+                <div className="mx-auto max-w-[1180px] overflow-hidden border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
                   <ProjectsMegaMenu onNavigate={() => setProjectsMenuOpen(false)} />
                 </div>
               </div>
@@ -217,7 +214,7 @@ export function Header() {
               onMouseEnter={() => setResourcesMenuOpen(true)}
             >
               <div className="site-pad pb-4">
-                <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[20px] border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
+                <div className="mx-auto max-w-[1180px] overflow-hidden border border-line/50 bg-white shadow-[0_20px_48px_rgba(18,22,29,0.08)]">
                   <ResourcesMegaMenu onNavigate={() => setResourcesMenuOpen(false)} />
                 </div>
               </div>

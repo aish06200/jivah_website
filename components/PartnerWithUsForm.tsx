@@ -85,7 +85,7 @@ export function PartnerWithUsForm() {
         <div className="flex justify-center pt-2 md:pt-4">
           <button
             type="submit"
-            className="btn-pill btn-forest min-w-[148px] px-10 py-3.5 text-[13px] font-semibold tracking-[0.14em] uppercase"
+            className="btn min-w-[148px] px-10 py-3.5 text-[13px] font-semibold tracking-[0.14em] uppercase"
           >
             Submit
           </button>

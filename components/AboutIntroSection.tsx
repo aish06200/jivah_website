@@ -32,7 +32,7 @@ function AboutGalleryMarquee() {
         {GALLERY_LOOP.map((image, index) => (
           <div
             key={`${image.src}-${index}`}
-            className="relative h-[220px] w-[min(78vw,320px)] shrink-0 overflow-hidden rounded-xl bg-[#efefef] sm:w-[300px] md:h-[254px] md:w-[340px]"
+            className="relative h-[220px] w-[min(78vw,320px)] shrink-0 overflow-hidden bg-[#efefef] sm:w-[300px] md:h-[254px] md:w-[340px]"
           >
             <Image
               src={withBase(image.src)}

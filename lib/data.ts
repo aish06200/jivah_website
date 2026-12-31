@@ -2,7 +2,7 @@ import type { LifePillar, Project, Story } from "./types";
 
 export const navItems = [
   { href: "/#projects", label: "Projects", match: ["/projects"] },
-  { href: "/why-jivah", label: "Why Jivah", match: ["/why-jivah", "/about"] },
+  { href: "/about", label: "About Us", match: ["/about"] },
   {
     href: "/resources",
     label: "Buyer Resources",
@@ -68,7 +68,7 @@ function deliveredListing(
 
 export const projects: Project[] = [
   {
-    slug: "jivah-greens-nashik",
+    slug: "downtown-enclave",
     name: "Downtown Enclave",
     location: "Downtown Enclave, Padumbasan, Haldia–Tamluk–Mecheda Road, Tamluk 721636",
     city: "Tamluk",
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "jivah-gardens-nagpur",
+    slug: "manor-garden",
     name: "Manor Garden",
     credit: "Co-developed by Jivah",
     location: "Durgapur Expressway, Dankuni, Hooghly 712311",
@@ -325,17 +325,17 @@ export const projects: Project[] = [
     ],
   },
   deliveredListing(
-    "jivah-courtyard-pune",
+    "the-signature",
     "The Signature",
     "4 Roy Bahadur Road, Ajoy Nagar Tara Park, Behala, Kolkata 700034",
     "Kolkata",
     "3 BHK",
     "2023",
     "Fifty-eight 3 BHK homes in one 11-storey building off Roy Bahadur Road, Behala — near New Alipore and Taratala Metro.",
-    "/images/projects/the-signature/hero.jpg",
+    "/images/projects/the-signature/named-wide.jpg",
     "Residential",
     {
-      imageClass: "object-center",
+      imageClass: "object-top",
       gallery: ["/images/projects/the-signature/life-pool.jpg", "/images/projects/the-signature/life-gym.jpg", "/images/projects/the-signature/life-games.jpg", "/images/projects/the-signature/life-play.jpg"],
       units: "58 homes",
       startingPrice: "Price on request",
@@ -368,7 +368,7 @@ export const projects: Project[] = [
     },
   ),
   deliveredListing(
-    "jivah-grove-nashik",
+    "eco-ganga",
     "Eco Ganga",
     "Near G.T. Road, Konnagar, Hooghly",
     "Konnagar",
@@ -393,8 +393,13 @@ export const projects: Project[] = [
         { group: "Community", items: ["Community space", "Paved compound", "Vastu compliant"] },
       ],
       connectivity: [
-        { place: "Konnagar railway station", time: "Nearby", icon: "station", coordinates: [88.34251, 22.70126], mapLabel: "Konnagar stn" },
-        { place: "G.T. Road", time: "Nearby", icon: "highway" },
+        // 24 Dec: checked online (Wikipedia, rome2rio, SquareYards, local city guide). Distances are from Konnagar town, not the gate.
+        { place: "Konnagar railway station · Howrah–Bardhaman line", time: "In town", icon: "station", coordinates: [88.34251, 22.70126], mapLabel: "Konnagar stn" },
+        { place: "G.T. Road (SH-6)", time: "Off the main road", icon: "highway" },
+        { place: "Konnagar Ferry Ghat · ferry to Panihati", time: "By the river", icon: "landmark" },
+        { place: "Konnagar Boys' High School (est. 1854)", time: "In town", icon: "school" },
+        { place: "Dakshineswar", time: "≈ 9 km", icon: "landmark" },
+        { place: "Kolkata airport", time: "≈ 17 km", icon: "landmark" },
       ],
       locationSection: {
         headline: "Konnagar, off G.T. Road.",
@@ -479,7 +484,7 @@ export const stories: Story[] = [
     excerpt:
       "The children go downstairs after homework. Grandparents still live ten minutes away. We wanted a better week — not a different city.",
     image: pexels("37453850"),
-    projectSlug: "jivah-greens-nashik",
+    projectSlug: "downtown-enclave",
     body: [
       "Rohan’s office is still on College Road. My parents are still in that same Gangapur house. Every ‘upgrade’ we were shown assumed we would leave both. We did not want a better city. We wanted Tuesday to be easier.",
       "Jivah Greens put the grocer under the building and the cars at the edge. The children go down after homework. We can see them from the kitchen. That is the whole brief, said out loud.",
@@ -619,26 +624,39 @@ export const leaders = [
 
 export const offices = [
   {
-    city: "Nashik",
+    // 25 Dec: address and numbers supplied by the user (PIN given as "70017"; Shakespeare Sarani is 700017)
+    city: "Kolkata",
     name: "Head office & sales",
-    address: "Ground floor, Jivah Greens, Gangapur Road, Nashik 422013",
+    address: "27 Shakespeare Sarani, 5th Floor, above Marble Center, Park Circus, Kolkata, West Bengal 700017, India",
     hours: "Mon–Sun · 10:00–7:00",
-    phone: "+91 253 660 2100",
+    phones: ["+91 98310 14031", "+91 90733 54877"],
   },
 ];
 
 export const locations = [
   {
-    slug: "nashik",
-    name: "Nashik",
-    line: "Wine country, river evenings, a city that still walks.",
-    image: u("photo-1470071459604-3b5ec3a7fe05"),
+    slug: "kolkata",
+    name: "Kolkata",
+    line: "Behala, near New Alipore and Taratala Metro — The Signature, handed over in 2023.",
+    image: "/images/projects/the-signature/hero.jpg",
   },
   {
-    slug: "nagpur",
-    name: "Nagpur",
-    line: "The country’s centre — and a climate that demands shade.",
-    image: u("photo-1441974231531-c6227db76b6e"),
+    slug: "dankuni",
+    name: "Dankuni",
+    line: "Off the Durgapur Expressway in Hooghly — Manor Garden, four towers around a garden.",
+    image: "/images/projects/manor-garden/hero.jpg",
+  },
+  {
+    slug: "konnagar",
+    name: "Konnagar",
+    line: "A river town on G.T. Road, a short train ride from Kolkata — Eco Ganga, ready to move in.",
+    image: "/images/projects/eco-ganga/hero.jpg",
+  },
+  {
+    slug: "tamluk",
+    name: "Tamluk",
+    line: "Purba Medinipur's old district town — Downtown Enclave, homes with shops downstairs.",
+    image: "/images/projects/downtown-enclave/hero.jpg",
   },
 ];
 
@@ -656,7 +674,7 @@ export const whyJivah = [
   {
     n: "03",
     title: "Cities people already love",
-    body: "We build in Nashik and Nagpur — not as catchments of a metro, but as homes in their own right.",
+    body: "We build in towns people already love — Behala, Dankuni, Konnagar, Tamluk — not as catchments of a metro, but as homes in their own right.",
   },
   {
     n: "04",
@@ -667,7 +685,7 @@ export const whyJivah = [
 
 export const featuredListings = [
   {
-    slug: "jivah-greens-nashik",
+    slug: "downtown-enclave",
     n: "01.",
     title: "Garden 3 BHK at Jivah Greens",
     body: "A family residence opening onto the courtyard, with a kitchen that faces the lawn and a third room ready for grandparents.",
@@ -675,7 +693,7 @@ export const featuredListings = [
     image: "/images/greens.png",
   },
   {
-    slug: "jivah-gardens-nagpur",
+    slug: "manor-garden",
     n: "02.",
     title: "Garden 2 BHK at Manor Garden",
     body: "Cross-ventilated living around a planted inner court — shade first, then the city, in a home sized for first-time buyers.",

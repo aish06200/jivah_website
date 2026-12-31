@@ -27,7 +27,7 @@ export function BlogRelatedPosts({ posts }: { posts: BlogPostCardData[] }) {
               type="button"
               onClick={() => scroll("prev")}
               aria-label="Previous articles"
-              className="flex size-10 items-center justify-center rounded-full border border-line/80 bg-white text-ink transition-colors hover:bg-white/80"
+              className="flex size-10 items-center justify-center border border-line/80 bg-white text-ink transition-colors hover:bg-white/80"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path
@@ -43,7 +43,7 @@ export function BlogRelatedPosts({ posts }: { posts: BlogPostCardData[] }) {
               type="button"
               onClick={() => scroll("next")}
               aria-label="Next articles"
-              className="flex size-10 items-center justify-center rounded-full border border-line/80 bg-white text-ink transition-colors hover:bg-white/80"
+              className="flex size-10 items-center justify-center border border-line/80 bg-white text-ink transition-colors hover:bg-white/80"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path

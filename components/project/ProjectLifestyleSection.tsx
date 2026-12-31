@@ -105,7 +105,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
 
           {/* Top-right landscape */}
           {topRight ? (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-paper lg:col-span-7 lg:row-start-1 lg:aspect-[16/11]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-paper lg:col-span-7 lg:row-start-1 lg:aspect-[16/11]">
               <LifestyleImage
                 src={topRight}
                 alt={`Life at ${project.name}`}
@@ -117,7 +117,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
 
           {/* Featured image */}
           {featured ? (
-            <div className="relative min-h-[240px] overflow-hidden rounded-[20px] bg-paper sm:min-h-[280px] lg:col-span-5 lg:row-start-2 lg:min-h-[320px]">
+            <div className="relative min-h-[240px] overflow-hidden bg-paper sm:min-h-[280px] lg:col-span-5 lg:row-start-2 lg:min-h-[320px]">
               <LifestyleImage
                 src={featured}
                 alt={`${project.name} lifestyle`}
@@ -129,7 +129,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
           {/* Portrait pair */}
           <div className="grid grid-cols-2 gap-4 lg:col-span-7 lg:row-start-2 lg:min-h-[320px]">
             {portraitLeft ? (
-              <div className="relative min-h-[220px] overflow-hidden rounded-[20px] bg-paper sm:min-h-[280px] lg:min-h-0 lg:h-full">
+              <div className="relative min-h-[220px] overflow-hidden bg-paper sm:min-h-[280px] lg:min-h-0 lg:h-full">
                 <LifestyleImage
                   src={portraitLeft}
                   alt={`${project.name} everyday moments`}
@@ -138,7 +138,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
               </div>
             ) : null}
             {portraitRight ? (
-              <div className="relative min-h-[220px] overflow-hidden rounded-[20px] bg-paper sm:min-h-[280px] lg:min-h-0 lg:h-full">
+              <div className="relative min-h-[220px] overflow-hidden bg-paper sm:min-h-[280px] lg:min-h-0 lg:h-full">
                 <LifestyleImage
                   src={portraitRight}
                   alt={`${project.name} amenities`}
@@ -154,7 +154,7 @@ export function ProjectLifestyleSection({ project, images }: Props) {
               {extraRow.map((src) => (
                 <div
                   key={src}
-                  className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-paper sm:aspect-[16/9] lg:aspect-auto lg:h-[340px]"
+                  className="relative aspect-[16/10] overflow-hidden bg-paper sm:aspect-[16/9] lg:aspect-auto lg:h-[340px]"
                 >
                   <LifestyleImage src={src} alt={`${project.name} amenities`} sizes="(min-width: 1024px) 45vw, 50vw" />
                 </div>

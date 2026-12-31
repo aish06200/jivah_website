@@ -1,12 +1,11 @@
 import { ProjectsCatalogView } from "@/components/projects/ProjectsCatalogView";
-import { projects } from "@/lib/data";
 
 export const metadata = {
   title: "Active projects",
   description:
-    "Manor Garden, Dankuni — 2 & 3 BHK homes under construction off the Durgapur Expressway, co-developed by Jivah.",
+    "Manor Garden in Dankuni and Eco Ganga in Konnagar: two and three-bedroom homes, with prices, sizes and possession dates.",
 };
 
 export default function ActiveProjectsPage() {
-  return <ProjectsCatalogView variant="active" allProjects={projects} />;
+  return <ProjectsCatalogView variant="active" />;
 }

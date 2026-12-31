@@ -82,7 +82,7 @@ export function AboutPageContent() {
                 key={person.name}
                 className="grid items-center gap-10 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-14 lg:gap-24"
               >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-white ring-1 ring-line/60 md:max-h-[620px]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-white ring-1 ring-line/60 md:max-h-[620px]">
                   <Image
                     src={person.image}
                     alt={person.name}
